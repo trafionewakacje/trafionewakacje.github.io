@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl" data-analytics="G-DTYZEH5R6H">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trafione Wakacje – katalog wczasów, wyjazdów all inclusive i wycieczek objazdowych.">
+  <meta name="theme-color" content="#17372f">
+  <title>Trafione Wakacje – wczasy i wyjazdy turystyczne</title>
+  <link rel="canonical" href="http://www.trafionewakacje.ugu.pl/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Trafione Wakacje">
+  <meta property="og:title" content="Trafione Wakacje – wczasy i wyjazdy turystyczne">
+  <meta property="og:description" content="Przeglądaj kierunki oraz porównuj przykładowe wyjazdy według terminu, transportu i wyżywienia.">
+  <meta property="og:url" content="http://www.trafionewakacje.ugu.pl/">
+  <meta property="og:image" content="http://www.trafionewakacje.ugu.pl/images/chorwacja.webp">
+  <meta property="og:image:alt" content="Wybrzeże Chorwacji">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Trafione Wakacje","url":"http://www.trafionewakacje.ugu.pl/","inLanguage":"pl"}
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="privacy.css">
+  <script src="app.js?v=8" defer></script>
+  <script src="privacy-settings.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#oferty">Przejdź do ofert</a>
+  <header class="header" id="start">
+    <div class="wrap header-inner">
+      <a class="brand" href="#start"><span class="sun" aria-hidden="true">☀</span><span>Trafione <span class="brand-color">Wakacje</span></span></a>
+      <nav aria-label="Menu główne"><a href="#oferty">Oferty</a><a href="#kierunki">Kierunki</a><a href="#kontakt">Zaplanuj wyjazd</a></nav>
+      <button class="saved-btn" id="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> <span>Ulubione</span> <b id="saved-count" hidden>0</b></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <img class="hero-photo" src="images/hero.webp" alt="" width="1536" height="840" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="main-title">Wakacje zaczynają<br class="hero-break"> się <em>tutaj.</em></h1>
+          <p>Wczasy nad morzem i wycieczki objazdowe. Wybierz kierunek, termin i sposób podróży.</p>
+        </div>
+        <p class="hero-location"><span class="icon pin" aria-hidden="true"></span>Positano, Włochy · ilustracja</p>
+      </div>
+    </section>
+    <div class="wrap trip-finder">
+        <details class="filter-panel" id="search-panel" open>
+          <summary>Znajdź wyjazd</summary>
+          <form class="search" id="search" aria-label="Wyszukiwarka wyjazdów">
+            <label><span class="icon pin" aria-hidden="true"></span><span>Kierunek<select name="country"><option value="">Wszystkie kierunki</option><option>Grecja</option><option>Turcja</option><option>Hiszpania</option><option>Portugalia</option><option>Włochy</option><option>Chorwacja</option></select></span></label>
+            <label><span class="icon plane" aria-hidden="true"></span><span>Transport<select name="transport"><option value="">Dowolny transport</option><option value="flight">Samolot</option><option value="coach">Autokar</option><option value="own">Dojazd własny</option></select></span></label>
+            <label id="search-stop" hidden><span class="icon pin" aria-hidden="true"></span><span><span class="stop-label"></span><select name="stop" disabled></select></span></label>
+            <label><span class="icon calendar" aria-hidden="true"></span><span>Termin<select name="month"><option value="">Dowolny termin</option><option value="2027-01">Styczeń 2027</option><option value="2027-05">Maj 2027</option><option value="2027-06">Czerwiec 2027</option><option value="2027-07">Lipiec 2027</option><option value="2027-09">Wrzesień 2027</option></select></span></label>
+            <label><span class="icon plate" aria-hidden="true"></span><span>Wyżywienie<select name="board"><option value="">Dowolne wyżywienie</option></select></span></label>
+            <label><span class="icon people" aria-hidden="true"></span><span>Dorośli<select name="adults"><option value="1">1 osoba</option><option value="2" selected>2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select></span></label>
+            <label><span class="icon people" aria-hidden="true"></span><span>Dzieci<select name="children"><option value="0">0 dzieci</option></select></span></label>
+            <button class="button primary search-btn" type="submit"><span class="icon magnify" aria-hidden="true"></span>Szukaj ofert</button>
+            <button class="reset-filters" id="clear-filters" type="button">Wyczyść filtry</button>
+          </form>
+        </details>
+    </div>
+    <section class="wrap offers" id="oferty" aria-labelledby="offers-title">
+      <div class="section-top">
+        <h2 id="offers-title" tabindex="-1">Polecane wyjazdy</h2>
+        <p id="offer-note">Przykładowe terminy i ceny za dorosłego</p>
+      </div>
+      <div class="results">
+          <div class="offer-toolbar">
+            <div class="offer-filters" role="group" aria-label="Rodzaj wyjazdu">
+              <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+              <button type="button" data-filter="inclusive" aria-pressed="false">All inclusive</button>
+              <button type="button" data-filter="leisure" aria-pressed="false">Wypoczynek</button>
+              <button type="button" data-filter="tour" aria-pressed="false">Wycieczki objazdowe</button>
+            </div>
+            <div class="sort"><label for="sort">Sortuj</label><select id="sort"><option value="price">Od najniższej ceny</option><option value="date">Od najbliższego terminu</option><option value="default">Polecane</option></select></div>
+          </div>
+          <p class="sr-only" id="result-count" role="status"></p>
+          <div class="offer-list" id="offer-grid"></div>
+          <div id="empty" class="empty" hidden><h3>Brak pasujących wyjazdów</h3><p id="empty-help"></p><button class="button outline" id="reset" type="button">Pokaż wszystkie oferty</button></div>
+          <noscript><p>Włącz JavaScript, aby przeglądać i filtrować oferty.</p></noscript>
+      </div>
+    </section>
+    <section class="atlas" id="kierunki" aria-labelledby="destinations-title">
+      <div class="wrap">
+        <div class="atlas-intro">
+          <div>
+            <h2 id="destinations-title">Dokąd jedziemy?</h2>
+            <p>Wybierz kraj albo zobacz wyjazdy według sposobu podróży.</p>
+          </div>
+          <div class="transport-links" role="group" aria-label="Przeglądaj według transportu">
+            <button type="button" class="all-trips" data-transport="">Wszystkie oferty</button>
+            <button type="button" data-transport="flight">Samolot</button>
+            <button type="button" data-transport="coach">Autokar</button>
+            <button type="button" data-transport="own">Dojazd własny</button>
+          </div>
+        </div>
+        <div class="destination-grid">
+          <button type="button" data-country="Chorwacja"><img src="images/chorwacja.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Chorwacja</strong><small>Riwiera Makarska</small><span class="tile-price"></span></span></button>
+          <button type="button" data-country="Włochy"><img src="images/amalfi.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Włochy</strong><small>Wybrzeże Amalfi</small><span class="tile-price"></span></span></button>
+          <button type="button" data-country="Grecja"><img src="images/santorini.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Grecja</strong><small>Santorini</small><span class="tile-price"></span></span></button>
+          <button type="button" data-country="Hiszpania"><img src="images/majorka.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Hiszpania</strong><small>Majorka i Lanzarote</small><span class="tile-price"></span></span></button>
+          <button type="button" data-country="Turcja"><img src="images/turcja.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Turcja</strong><small>Antalya</small><span class="tile-price"></span></span></button>
+          <button type="button" data-country="Portugalia"><img src="images/madera.webp" alt="" loading="lazy"><span class="tile-copy"><strong>Portugalia</strong><small>Madera</small><span class="tile-price"></span></span></button>
+        </div>
+        <p class="atlas-note">Przykładowe ceny za osobę dorosłą</p>
+      </div>
+    </section>
+    <section class="wrap contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div class="contact-copy"><h2 id="contact-title">Masz pomysł na wyjazd?</h2><p>Podaj kierunek, termin i budżet. Wyślij zapytanie do Trafionych Wakacji.</p></div>
+        <button class="button light" type="button" id="general-query">Przygotuj zapytanie</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#start"><span class="sun" aria-hidden="true">☀</span><span>Trafione <span class="brand-color">Wakacje</span></span></a>
+      <p>Projekt katalogu turystycznego. Oferty i ceny są przykładowe.</p>
+      <nav class="site-footer-links" aria-label="Informacje o serwisie">
+        <a href="o-serwisie.html">O serwisie i kontakt</a>
+        <a href="polityka-prywatnosci.html">Polityka prywatności i cookies</a>
+        <button type="button" class="privacy-link" data-privacy-settings>Ustawienia analityki</button>
+      </nav>
+      <details class="credits"><summary>Zdjęcia</summary><ul>
+        <li><a href="https://unsplash.com/photos/c38UuCHNv4A">Positano</a></li><li><a href="https://unsplash.com/photos/EuOWgPL_vRo">Santorini</a></li><li><a href="https://unsplash.com/photos/xAH7NMM6Mqs">Antalya</a></li><li><a href="https://unsplash.com/photos/LWxSnynAbDE">Majorka</a></li><li><a href="https://unsplash.com/photos/mZqHjUyN6go">Madera</a></li><li><a href="https://unsplash.com/photos/oQFdCLcpg2E">Lanzarote</a></li><li><a href="https://unsplash.com/photos/S20mjNMg7oU">Riwiera Makarska</a></li>
+      </ul></details>
+    </div>
+  </footer>
+  <dialog id="details" aria-labelledby="details-title"><button type="button" class="close" data-close aria-label="Zamknij szczegóły">×</button><div id="details-body"></div></dialog>
+  <dialog id="query" aria-labelledby="query-title">
+    <button type="button" class="close" data-close aria-label="Zamknij formularz">×</button>
+    <div class="dialog-pad">
+      <h2 id="query-title">Zapytanie o wyjazd</h2>
+      <p id="query-offer"></p>
+      <p>Zapytanie trafi na <a href="mailto:kontakt@trafionewakacje.ugu.pl">kontakt@trafionewakacje.ugu.pl</a>. Podaj e-mail, na który możemy odpowiedzieć.</p>
+      <form class="query-form" id="query-form">
+        <div class="form-pair"><label>Kierunek<input name="destination" maxlength="160" placeholder="np. Grecja"></label><label>Termin<input name="date" maxlength="120" placeholder="np. czerwiec 2027"></label></div>
+        <div class="form-pair">
+          <label>Transport<select name="transport"><option value="">Dowolny transport</option><option value="flight">Samolot</option><option value="coach">Autokar</option><option value="own">Dojazd własny</option></select></label>
+          <label id="query-stop" hidden><span class="stop-label"></span><select name="stop" disabled></select></label>
+        </div>
+        <div class="form-pair">
+          <label>Dorośli<select name="adults"></select></label>
+          <label>Dzieci<select name="children"><option value="0">0 dzieci</option></select></label>
+        </div>
+        <div class="form-pair">
+          <label>Wyżywienie<select name="board"><option value="">Dowolne wyżywienie</option></select></label>
+          <label>Budżet za cały wyjazd<input name="budget" maxlength="80" placeholder="np. 6 000 zł"></label>
+        </div>
+        <label>E-mail do odpowiedzi<input name="replyEmail" type="email" required maxlength="254" autocomplete="email"></label>
+        <p class="form-privacy">E-mail wykorzystamy do obsługi zapytania. <a href="polityka-prywatnosci.html" target="_blank" rel="noopener">Polityka prywatności</a></p>
+        <label>Dodatkowe wymagania<textarea name="notes" rows="3" maxlength="1200" placeholder="np. wylot z Poznania, hotel blisko plaży"></textarea></label>
+        <button class="button primary" id="send-query" type="submit">Wyślij</button>
+        <p id="send-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <aside class="privacy-banner" id="privacy-banner" hidden aria-labelledby="privacy-title">
+    <div><h2 id="privacy-title">Ustawienia analityki</h2>
+      <p>Za Twoją zgodą używamy Google Analytics do pomiaru odwiedzin. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p></div>
+    <div class="privacy-actions">
+      <button type="button" data-privacy-choice="denied">Odrzuć</button>
+      <button type="button" data-privacy-choice="granted">Zezwól</button>
+    </div>
+  </aside>
+  <p class="sr-only" id="privacy-status" role="status"></p>
+</body>
+</html>

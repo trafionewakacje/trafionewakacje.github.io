@@ -1,0 +1,76 @@
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  font-size: .88rem;
+}
+.site-footer-links a:hover, .privacy-link:hover { text-decoration: underline }
+.privacy-link {
+  min-height: 28px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.legal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+.legal-header > a:last-child { font-size: .9rem; font-weight: 750 }
+.legal-page { padding-block: 35px 48px }
+.legal-page article {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(17px, 5vw, 37px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.legal-page h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.07; letter-spacing: -.05em }
+.legal-page h2 { margin-top: 26px; font-size: 1.3rem; letter-spacing: -.022em }
+.legal-page p { margin-top: 9px }
+.legal-page article a, .legal-page article .privacy-link, .privacy-banner a {
+  color: #215741;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-banner {
+  position: fixed;
+  z-index: 40;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: min(660px, calc(100% - 24px));
+  margin-inline: auto;
+  padding: 13px 15px;
+  border: 1px solid #aebfb4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 26px #152c2233;
+}
+.privacy-banner h2 { font-size: 1.1rem; letter-spacing: -.02em }
+.privacy-banner p { margin-top: 4px; font-size: .89rem }
+.privacy-actions { display: flex; flex: none; gap: 7px }
+.privacy-actions button {
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid #215741;
+  border-radius: 7px;
+  color: #163f32;
+  background: #e8eee7;
+  font-weight: 750;
+}
+.privacy-actions button:hover { background: #d7e6da }
+@media (max-width: 530px) {
+  .privacy-banner { align-items: flex-start; flex-direction: column; gap: 8px }
+  .legal-header { flex-wrap: wrap; padding-block: 9px }
+}
