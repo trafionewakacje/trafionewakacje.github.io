@@ -67,13 +67,13 @@
       </nav>
     </div>
   </footer>
-  <aside id="privacy-banner" class="privacy-banner" aria-label="Ustawienia prywatności" hidden>
-    <p>Używamy analityki Google Analytics, aby rozumieć ruch na stronie. Możesz zgodzić się albo odmówić.</p>
+  <aside class="privacy-banner" id="privacy-banner" hidden aria-labelledby="privacy-title">
+    <div><h2 id="privacy-title">Ustawienia analityki</h2><p>Za Twoją zgodą używamy Google Analytics do pomiaru odwiedzin. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p></div>
     <div class="privacy-actions">
-      <button type="button" data-privacy-accept>Zgadzam się</button>
-      <button type="button" class="privacy-secondary" data-privacy-reject>Odrzucam</button>
+      <button type="button" data-privacy-choice="denied">Odrzuć</button>
+      <button type="button" data-privacy-choice="granted">Zezwól</button>
     </div>
   </aside>
-  <p class="sr-only" id="privacy-status" aria-live="polite"></p>
+  <p class="sr-only" id="privacy-status" role="status"></p>
 </body>
 </html>
