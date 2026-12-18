@@ -292,3 +292,10 @@ footer a,.footer a{color:#ffffff}
 main>section.hero-photo{background-color:#073b4c!important}
 .hero-photo h1,.hero-photo .hero-sub{color:#ffffff!important;text-shadow:0 2px 18px rgba(4,47,66,.55)}
 .dest .offer,.offer{background:#ffffff;border:1px solid #e3f0f2;border-radius:20px;box-shadow:0 12px 32px rgba(11,42,74,.09)}
+
+.hero{background-color:#073b4c!important}
+.hero .hero-photo{z-index:0!important}
+.hero::before{z-index:1}
+.hero .wrap{z-index:2}
+.hero h1{color:#ffffff!important}
+.hero-copy>p{color:#eaf7f8!important}
