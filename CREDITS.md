@@ -28,3 +28,10 @@ Wszystkie zdjęcia na stronie głównej pochodzą z serwisu Pexels i są używan
 | Poradnik: ferie-zimowe-w-sloncu.html (hero + og:image) | Kelly | https://www.pexels.com/photo/back-view-of-family-holding-hands-while-standing-on-beach-9149422/ | Pexels License |
 | Poradnik: egipt-zima-hurghada-czy-marsa-alam.html (hero + og:image) | Stephan Ernst | https://www.pexels.com/photo/vibrant-coral-reef-in-marsa-alam-egypt-31895961/ | Pexels License |
 | Poradnik: city-break-luty.html (hero + og:image) | Shlok Rana | https://www.pexels.com/photo/charming-evening-street-in-rome-filled-with-visitors-38351107/ | Pexels License |
+
+
+## Hero strony głównej (jasny premium, 18.12.2026)
+
+| Miejsce na stronie | Autor | Źródło (strona zdjęcia) | Licencja |
+|---|---|---|---|
+| Strona główna — tło hero (plaża z palmami, Sainte-Anne) | Greggalas | https://www.pexels.com/photo/scenic-view-of-ocean-during-daytime-2120356/ | Pexels License |
