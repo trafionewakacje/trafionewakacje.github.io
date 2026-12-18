@@ -17,15 +17,16 @@
   <meta property="og:title" content="Trafione Wakacje – Twój urlop zaczyna się tutaj!" />
   <meta property="og:description" content="Małe grupy, sprawdzone oferty wakacyjne, city breaki i last minute. Inspiracje do podróżowania i porady, jak nie przepłacić za wakacje." />
   <meta property="og:url" content="https://trafionewakacje.github.io/" />
-  <meta property="og:image" content="https://trafionewakacje.github.io/og-image.jpg" />
-  <meta property="og:image:alt" content="Wybrzeże Chorwacji">
+  <meta property="og:image" content="https://images.pexels.com/photos/12925725/pexels-photo-12925725.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+  <meta property="og:image:alt" content="Turkusowe morze i skaliste wybrzeże">
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"Trafione Wakacje","url":"https://trafionewakacje.github.io/","inLanguage":"pl"}
   </script>
+  <link rel="preload" as="image" href="https://images.pexels.com/photos/12925725/pexels-photo-12925725.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop">
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="privacy.css">
-  <link rel="stylesheet" href="merlinx.css?v=2">
+  <link rel="stylesheet" href="merlinx.css?v=3">
   <script src="privacy-settings.js" defer></script>
   <script src="merlinx.js?v=1" defer></script>
   <script data-goatcounter="https://trafionewakacje.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -51,10 +52,11 @@
   </header>
 
   <main>
-    <section style="background:#16352a;color:#fff;padding:56px 0 40px;text-align:center">
+    <!-- Zdjęcie hero: Mehmet Ali Turan, Pexels (licencja Pexels) — szczegóły w CREDITS.md -->
+    <section class="hero-photo" style="background-image:linear-gradient(rgba(18,45,36,.66),rgba(18,45,36,.55)),url('https://images.pexels.com/photos/12925725/pexels-photo-12925725.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop');color:#fff;padding:64px 0 44px;text-align:center">
       <div class="wrap">
-        <h1 style="font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px">Twój urlop zaczyna się tutaj!</h1>
-        <p style="max-width:760px;margin:0 auto;color:#d8e6dc;font-size:1.12rem">Małe grupy, sprawdzone oferty i osobista pomoc w wyborze wakacji — samolotem, autokarem albo z dojazdem własnym.</p>
+        <h1 style="font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px;text-shadow:0 2px 14px rgba(0,0,0,.45)">Twój urlop zaczyna się tutaj!</h1>
+        <p style="max-width:760px;margin:0 auto;color:#eef6f0;font-size:1.12rem;text-shadow:0 1px 10px rgba(0,0,0,.5)">Małe grupy, sprawdzone oferty i osobista pomoc w wyborze wakacji — samolotem, autokarem albo z dojazdem własnym.</p>
 
         <!-- ============================================================
              INTEGRACJA MerlinX Vacations IBE (VIBE) — TODO
@@ -101,58 +103,30 @@
                   <option value="SZY">Olsztyn-Mazury</option>
                 </select>
               </label>
-              <label class="merlinx-field">Termin od
-                <input type="date" id="merlinx-depd" name="depd">
-              </label>
-              <label class="merlinx-field">Termin do
-                <input type="date" id="merlinx-retd" name="retd">
-              </label>
+              <label class="merlinx-field">Termin od<input type="date" id="merlinx-depd" name="depd"></label>
+              <label class="merlinx-field">Termin do<input type="date" id="merlinx-retd" name="retd"></label>
               <label class="merlinx-field">Dorośli
-                <select id="merlinx-ad" name="ad">
-                  <option value="1">1</option><option value="2" selected>2</option>
-                  <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-                </select>
+                <select id="merlinx-ad" name="ad"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
               </label>
               <label class="merlinx-field">Dzieci
-                <select id="merlinx-ch" name="ch">
-                  <option value="0" selected>0</option><option value="1">1</option>
-                  <option value="2">2</option><option value="3">3</option><option value="4">4</option>
-                </select>
+                <select id="merlinx-ch" name="ch"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
               </label>
             </div>
             <div id="merlinx-more" hidden style="margin-top:14px">
               <div class="merlinx-grid">
                 <label class="merlinx-field">Typ podróży
-                  <select id="merlinx-obt" name="obt">
-                    <option value="">Dowolny</option><option value="wypoczynek">Wypoczynek</option>
-                    <option value="zwiedzanie">Zwiedzanie</option>
-                    <option value="zwiedzanie-i-wypoczynek">Zwiedzanie i wypoczynek</option>
-                  </select>
+                  <select id="merlinx-obt" name="obt"><option value="">Dowolny</option><option value="wypoczynek">Wypoczynek</option><option value="zwiedzanie">Zwiedzanie</option><option value="zwiedzanie-i-wypoczynek">Zwiedzanie i wypoczynek</option></select>
                 </label>
                 <label class="merlinx-field">Wyżywienie
-                  <select id="merlinx-mt" name="mt">
-                    <option value="">Dowolne</option><option value="all-inclusive">All Inclusive</option>
-                    <option value="full-board">Pełne wyżywienie</option>
-                    <option value="half-board">Śniadania i obiadokolacje</option>
-                    <option value="breakfast">Śniadania</option><option value="room-only">Bez wyżywienia</option>
-                  </select>
+                  <select id="merlinx-mt" name="mt"><option value="">Dowolne</option><option value="all-inclusive">All Inclusive</option><option value="full-board">Pełne wyżywienie</option><option value="half-board">Śniadania i obiadokolacje</option><option value="breakfast">Śniadania</option><option value="room-only">Bez wyżywienia</option></select>
                 </label>
                 <label class="merlinx-field">Liczba nocy
-                  <select id="merlinx-du" name="du">
-                    <option value="">Dowolna</option><option value="3-5">3–5 nocy</option>
-                    <option value="6-8">6–8 nocy</option><option value="9-12">9–12 nocy</option>
-                    <option value="13+">13 i więcej</option>
-                  </select>
+                  <select id="merlinx-du" name="du"><option value="">Dowolna</option><option value="3-5">3–5 nocy</option><option value="6-8">6–8 nocy</option><option value="9-12">9–12 nocy</option><option value="13+">13 i więcej</option></select>
                 </label>
                 <label class="merlinx-field">Standard hotelu
-                  <select id="merlinx-attr" name="attr[]">
-                    <option value="">Dowolny</option><option value="3">min. 3★</option>
-                    <option value="4">min. 4★</option><option value="5">min. 5★</option>
-                  </select>
+                  <select id="merlinx-attr" name="attr[]"><option value="">Dowolny</option><option value="3">min. 3★</option><option value="4">min. 4★</option><option value="5">min. 5★</option></select>
                 </label>
-                <label class="merlinx-field">Nazwa hotelu (opcjonalnie)
-                  <input type="text" id="merlinx-dn" name="dn" placeholder="np. nazwa hotelu">
-                </label>
+                <label class="merlinx-field">Nazwa hotelu (opcjonalnie)<input type="text" id="merlinx-dn" name="dn" placeholder="np. nazwa hotelu"></label>
               </div>
             </div>
             <div class="merlinx-actions">
@@ -167,20 +141,17 @@
 
     <section class="organizers" aria-label="Organizatorzy">
       <p>Oferty organizatorów</p>
-      <ul>
-        <li>Anex</li><li>Coral Travel</li><li>Nekera</li><li>Join Up!</li><li>Sun&amp;Fun</li>
-        <li>OnHolidays</li><li>ETI</li><li>Ecco Holiday</li><li>Oasis Tours</li><li>Prima Holiday</li>
-      </ul>
+      <ul><li>Anex</li><li>Coral Travel</li><li>Nekera</li><li>Join Up!</li><li>Sun&amp;Fun</li><li>OnHolidays</li><li>ETI</li><li>Ecco Holiday</li><li>Oasis Tours</li><li>Prima Holiday</li></ul>
     </section>
 
     <section class="wrap" style="padding:44px 0 8px">
       <h2 style="font-size:2rem;margin-bottom:8px">Wybierz rodzaj wyjazdu</h2>
       <p style="color:#526459;margin-bottom:22px">Kategorie gotowe do podpięcia pod wyszukiwarkę ofert — kliknij, aby ustawić kryteria.</p>
       <div class="cat-grid" style="padding:0">
-        <a class="cat-card" id="last-minute" href="#wyszukiwarka" data-merlinx-criteria='{"category":"last-minute","label":"Last Minute"}'><h3>⏰ Last Minute</h3><p>Wyjazdy w najbliższych tygodniach — dla tych, którzy mogą ruszyć niemal od razu.</p><span class="cta">Szukaj ofert →</span></a>
-        <a class="cat-card" id="first-minute" href="#wyszukiwarka" data-merlinx-criteria='{"category":"first-minute","label":"First Minute"}'><h3>🗓 First Minute</h3><p>Rezerwacja z dużym wyprzedzeniem: większy wybór hoteli, terminów i pokoi rodzinnych.</p><span class="cta">Szukaj ofert →</span></a>
-        <a class="cat-card" id="all-inclusive" href="#wyszukiwarka" data-merlinx-criteria='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'><h3>🍹 All Inclusive</h3><p>Posiłki i napoje w cenie wyjazdu — spokojna głowa i przewidywalny budżet.</p><span class="cta">Szukaj ofert →</span></a>
-        <a class="cat-card" id="egzotyka" href="#wyszukiwarka" data-merlinx-criteria='{"category":"egzotyka","label":"Egzotyka"}'><h3>🌴 Egzotyka</h3><p>Dalekie kierunki na wyjątkowy urlop: Zanzibar, Tajlandia, Dominikana i więcej.</p><span class="cta">Szukaj ofert →</span></a>
+        <a class="cat-card" id="last-minute" href="#wyszukiwarka" data-merlinx-criteria='{"category":"last-minute","label":"Last Minute"}'><img class="card-img" src="https://images.pexels.com/photos/1911388/pexels-photo-1911388.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Skrzydło samolotu o zachodzie słońca" loading="lazy"><h3>⏰ Last Minute</h3><p>Wyjazdy w najbliższych tygodniach — dla tych, którzy mogą ruszyć niemal od razu.</p><span class="cta">Szukaj ofert →</span></a>
+        <a class="cat-card" id="first-minute" href="#wyszukiwarka" data-merlinx-criteria='{"category":"first-minute","label":"First Minute"}'><img class="card-img" src="https://images.pexels.com/photos/7235900/pexels-photo-7235900.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Paszport i kompas na mapie podczas planowania podróży" loading="lazy"><h3>🗓 First Minute</h3><p>Rezerwacja z dużym wyprzedzeniem: większy wybór hoteli, terminów i pokoi rodzinnych.</p><span class="cta">Szukaj ofert →</span></a>
+        <a class="cat-card" id="all-inclusive" href="#wyszukiwarka" data-merlinx-criteria='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'><img class="card-img" src="https://images.pexels.com/photos/16849865/pexels-photo-16849865.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Basen hotelowy otoczony palmami w tropikalnym resorcie" loading="lazy"><h3>🍹 All Inclusive</h3><p>Posiłki i napoje w cenie wyjazdu — spokojna głowa i przewidywalny budżet.</p><span class="cta">Szukaj ofert →</span></a>
+        <a class="cat-card" id="egzotyka" href="#wyszukiwarka" data-merlinx-criteria='{"category":"egzotyka","label":"Egzotyka"}'><img class="card-img" src="https://images.pexels.com/photos/31875072/pexels-photo-31875072.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmą nad turkusowym oceanem na Malediwach" loading="lazy"><h3>🌴 Egzotyka</h3><p>Dalekie kierunki na wyjątkowy urlop: Zanzibar, Tajlandia, Dominikana i więcej.</p><span class="cta">Szukaj ofert →</span></a>
       </div>
     </section>
 
@@ -188,15 +159,15 @@
       <h2 style="font-size:2rem;margin-bottom:8px">Popularne kierunki</h2>
       <p style="color:#526459;margin-bottom:22px">Wybierz kraj, a wyszukiwarka ustawi go jako cel podróży.</p>
       <div class="dest-grid" style="padding:0">
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Turcja","label":"Turcja"}'><h3>Turcja</h3><p>Riwiera Turecka, Egejska i hotele all inclusive dla rodzin.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Egipt","label":"Egipt"}'><h3>Egipt</h3><p>Hurghada, Marsa Alam i rafy koralowe przez cały rok.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Grecja","label":"Grecja"}'><h3>Grecja</h3><p>Wyspy i kontynent: Kreta, Rodos, Korfu, Chalkidiki.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Hiszpania","label":"Hiszpania"}'><h3>Hiszpania</h3><p>Majorka, Teneryfa, Costa del Sol i Wyspy Kanaryjskie.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Bułgaria","label":"Bułgaria"}'><h3>Bułgaria</h3><p>Słoneczny Brzeg i Złote Piaski — blisko i w dobrej cenie.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Chorwacja","label":"Chorwacja"}'><h3>Chorwacja</h3><p>Adriatyk, Dalmacja i Istria — samolotem lub własnym autem.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Cypr","label":"Cypr"}'><h3>Cypr</h3><p>Słońce przez większą część roku i piaszczyste plaże.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Włochy","label":"Włochy"}'><h3>Włochy</h3><p>Sycylia, Sardynia, Kalabria i city breaki w Rzymie.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Zanzibar","label":"Zanzibar"}'><h3>Zanzibar</h3><p>Białe plaże Oceanu Indyjskiego i egzotyczny klimat.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Turcja","label":"Turcja"}'><img class="card-img" src="https://images.pexels.com/photos/13059585/pexels-photo-13059585.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Plaża z parasolami nad turkusowym morzem w Antalyi w Turcji" loading="lazy"><h3>Turcja</h3><p>Riwiera Turecka, Egejska i hotele all inclusive dla rodzin.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Egipt","label":"Egipt"}'><img class="card-img" src="https://images.pexels.com/photos/22643802/pexels-photo-22643802.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Hotel z basenami nad morzem w Hurghadzie w Egipcie z lotu ptaka" loading="lazy"><h3>Egipt</h3><p>Hurghada, Marsa Alam i rafy koralowe przez cały rok.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Grecja","label":"Grecja"}'><img class="card-img" src="https://images.pexels.com/photos/28000940/pexels-photo-28000940.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Białe domy z niebieskimi kopułami na Santorini w Grecji" loading="lazy"><h3>Grecja</h3><p>Wyspy i kontynent: Kreta, Rodos, Korfu, Chalkidiki.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Hiszpania","label":"Hiszpania"}'><img class="card-img" src="https://images.pexels.com/photos/20121622/pexels-photo-20121622.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Zatoka z turkusową wodą na Majorce w Hiszpanii" loading="lazy"><h3>Hiszpania</h3><p>Majorka, Teneryfa, Costa del Sol i Wyspy Kanaryjskie.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Bułgaria","label":"Bułgaria"}'><img class="card-img" src="https://images.pexels.com/photos/12499969/pexels-photo-12499969.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Nadmorskie miasteczko Sozopol w Bułgarii z lotu ptaka" loading="lazy"><h3>Bułgaria</h3><p>Słoneczny Brzeg i Złote Piaski — blisko i w dobrej cenie.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Chorwacja","label":"Chorwacja"}'><img class="card-img" src="https://images.pexels.com/photos/15553017/pexels-photo-15553017.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Stare Miasto Dubrownika w Chorwacji nad Adriatykiem" loading="lazy"><h3>Chorwacja</h3><p>Adriatyk, Dalmacja i Istria — samolotem lub własnym autem.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Cypr","label":"Cypr"}'><img class="card-img" src="https://images.pexels.com/photos/4169113/pexels-photo-4169113.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Piaszczysta plaża z leżakami na Cyprze" loading="lazy"><h3>Cypr</h3><p>Słońce przez większą część roku i piaszczyste plaże.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Włochy","label":"Włochy"}'><img class="card-img" src="https://images.pexels.com/photos/19990863/pexels-photo-19990863.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Kolorowe domy Positano we Włoszech nad morzem" loading="lazy"><h3>Włochy</h3><p>Sycylia, Sardynia, Kalabria i city breaki w Rzymie.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="#wyszukiwarka" data-merlinx-criteria='{"des":"Zanzibar","label":"Zanzibar"}'><img class="card-img" src="https://images.pexels.com/photos/23325941/pexels-photo-23325941.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmami i domkami na Zanzibarze" loading="lazy"><h3>Zanzibar</h3><p>Białe plaże Oceanu Indyjskiego i egzotyczny klimat.</p><span class="cta">Zobacz oferty →</span></a>
       </div>
       <p class="inspiration-note">Opisy kierunków mają charakter inspiracyjny. Aktualne oferty, terminy i ceny potwierdzi wyszukiwarka po jej uruchomieniu albo Wojciech osobiście — tel. <a href="tel:+48790030389">+48 790 030 389</a>.</p>
     </section>
@@ -215,15 +186,8 @@
       <div class="wrap">
         <h2 style="font-size:2rem;margin-bottom:12px">Porozmawiajmy o Twoim wyjeździe</h2>
         <p style="max-width:700px;margin:0 auto 20px;color:#33473c">Powiedz, dokąd i kiedy chcesz jechać — dobiorę oferty organizatorów i pomogę w rezerwacji. Współpracuję z biurem podróży Festimo Travel.</p>
-        <p style="font-size:1.2rem;font-weight:800">
-          <a href="tel:+48790030389">☎ +48 790 030 389</a> ·
-          <a href="https://wa.me/48790030389" target="_blank" rel="noopener">WhatsApp</a> ·
-          <a href="mailto:trafionewakacje@trafionewakacje.ugu.pl">trafionewakacje@trafionewakacje.ugu.pl</a>
-        </p>
-        <p style="margin-top:14px">
-          <a href="https://www.facebook.com/profile.php?id=61587423923747" target="_blank" rel="noopener">Facebook</a> ·
-          <a href="https://www.instagram.com/trafionewakacje" target="_blank" rel="noopener">Instagram</a>
-        </p>
+        <p style="font-size:1.2rem;font-weight:800"><a href="tel:+48790030389">☎ +48 790 030 389</a> · <a href="https://wa.me/48790030389" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:trafionewakacje@trafionewakacje.ugu.pl">trafionewakacje@trafionewakacje.ugu.pl</a></p>
+        <p style="margin-top:14px"><a href="https://www.facebook.com/profile.php?id=61587423923747" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/trafionewakacje" target="_blank" rel="noopener">Instagram</a></p>
       </div>
     </section>
   </main>
@@ -233,18 +197,9 @@
       <img class="footer-photo" src="wojciech-wos-stopka.jpg" alt="Wojciech Woś – Trafione Wakacje" loading="lazy">
       <p style="font-weight:800;color:#fff">Trafione Wakacje</p>
       <p>Małe grupy, sprawdzone oferty i inspiracje do podróżowania.</p>
-      <p style="margin-top:10px">
-        <a href="wakacje.html">Wakacje</a> · <a href="city-break.html">City break</a> ·
-        <a href="hotele.html">Hotele</a> · <a href="loty.html">Loty</a> ·
-        <a href="o-serwisie.html">O serwisie i kontakt</a> ·
-        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
-      </p>
-      <p style="margin-top:10px">
-        <a href="https://www.facebook.com/profile.php?id=61587423923747" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a> ·
-        <a href="https://www.instagram.com/trafionewakacje" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a> ·
-        <a href="https://wa.me/48790030389" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
-      </p>
-      <p style="margin-top:14px;font-size:.9rem">© 2026 Trafione Wakacje. Strona ma charakter informacyjny; szczegóły ofert i warunki rezerwacji potwierdza organizator wyjazdu.</p>
+      <p style="margin-top:10px"><a href="wakacje.html">Wakacje</a> · <a href="city-break.html">City break</a> · <a href="hotele.html">Hotele</a> · <a href="loty.html">Loty</a> · <a href="o-serwisie.html">O serwisie i kontakt</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+      <p style="margin-top:10px"><a href="https://www.facebook.com/profile.php?id=61587423923747" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a> · <a href="https://www.instagram.com/trafionewakacje" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a> · <a href="https://wa.me/48790030389" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a></p>
+      <p style="margin-top:14px;font-size:.9rem">© 2026 Trafione Wakacje. Strona ma charakter informacyjny; szczegóły ofert i warunki rezerwacji potwierdza organizator wyjazdu. Zdjęcia: Pexels (licencja Pexels), autorzy w pliku CREDITS.md w repozytorium.</p>
     </div>
   </footer>
 
