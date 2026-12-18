@@ -124,10 +124,10 @@
         form.reset();
         odswiez();
       } else {
-        var powod = (wynik.json && wynik.json.message) ? ' (' + wynik.json.message + ')' : '';
+        pokazStatus('Wysyłanie zapytania…', true); form.submit(); return;
         pokazStatus('Nie udało się wysłać zapytania' + powod + '. Spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
       }
-    }).catch(function () {
+    }).catch(function () { pokazStatus('Wysyłanie zapytania…', true); form.submit(); return;
       pokazStatus('Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
     }).finally(function () {
       if (mailBtn) { mailBtn.disabled = false; mailBtn.textContent = oryginalnyTekst; }
