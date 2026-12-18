@@ -31,7 +31,7 @@
       'chcę zapytać o wyjazd. Moje dane i preferencje:',
       '',
       'Imię: ' + val('zap-imie'),
-      'Kontakt (e-mail/telefon): ' + val('zap-kontakt'),
+      'Adres e-mail: ' + val('zap-email'),      'Numer telefonu: ' + val('zap-telefon'),
       'Kierunek/kategoria: ' + val('zap-kierunek'),
       'Termin: ' + (val('zap-termin') || 'do ustalenia'),
       'Liczba osób: dorośli ' + (val('zap-dorosli') || '2') + ', dzieci ' + (val('zap-dzieci') || '0'),
@@ -54,7 +54,7 @@
   function braki() {
     var lista = [];
     if (!val('zap-imie')) lista.push('imię');
-    if (!val('zap-kontakt')) lista.push('e-mail lub telefon do kontaktu');
+    var email = val('zap-email');     if (!email) lista.push('adres e-mail');     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) lista.push('poprawny adres e-mail');     var telefon = val('zap-telefon');     if (!telefon) lista.push('numer telefonu');     else if (telefon.replace(/\D/g, '').length < 9) lista.push('poprawny numer telefonu');
     var zgoda = document.getElementById('zap-zgoda');
     if (!zgoda || !zgoda.checked) lista.push('zgoda na przetwarzanie danych');
     return lista;
@@ -91,7 +91,7 @@
     var honey = form.querySelector('[name="_honey"]');
     var dane = {
       name: val('zap-imie'),
-      email: val('zap-kontakt'),
+      email: val('zap-email'),      telefon: val('zap-telefon'),
       kierunek: val('zap-kierunek'),
       termin: val('zap-termin') || 'do ustalenia',
       dorosli: val('zap-dorosli') || '2',
