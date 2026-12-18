@@ -306,3 +306,6 @@ main>section.hero-photo{background-color:#073b4c!important}
 .hero-photo h1{text-shadow:0 2px 20px rgba(4,47,66,.6)}
 .hero-photo .merlinx-search{transform:translateY(56px);position:relative;z-index:3}
 @media(max-width:680px){.hero-photo{padding:52px 0 20px!important;margin-bottom:56px;background-position:center 58%!important}.hero-photo .merlinx-search{transform:translateY(40px)}}
+
+.hero-photo{background-position:center 84%!important}
+@media(max-width:680px){.hero-photo{background-position:center 76%!important}}
