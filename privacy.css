@@ -74,3 +74,10 @@
   .privacy-banner { align-items: flex-start; flex-direction: column; gap: 8px }
   .legal-header { flex-wrap: wrap; padding-block: 9px }
 }
+
+/* Poprawki mobilne banera prywatności (18.12.2026). */
+@media (max-width: 640px) {
+  .privacy-actions { flex-wrap: wrap; width: 100% }
+  .privacy-actions button { flex: 1 1 auto; min-height: 44px }
+  .site-footer-links a { display: inline-flex; align-items: center; min-height: 44px }
+}
