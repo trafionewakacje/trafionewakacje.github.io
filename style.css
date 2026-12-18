@@ -276,8 +276,8 @@ a{color:#007d8f}
 .header nav a:hover{background:#e8f7f8;color:#007d8f}
 .saved-btn{background:#ffffff!important;color:#0b2a4a!important;border:1.5px solid #bfe6ea;border-radius:999px}
 .saved-btn:hover{background:#e8f7f8!important;color:#007d8f!important}
-main>section{background:#ffffff!important}
-main>section:nth-of-type(even){background:#f4fbfc!important}
+main>section{background-color:#ffffff!important}
+main>section:nth-of-type(even){background-color:#f4fbfc!important}
 .hero h1{color:#ffffff}
 .btn,.button,button[type="submit"]{background:linear-gradient(135deg,#ff7a59,#ff9a3d);color:#ffffff;border:0;border-radius:999px;box-shadow:0 10px 24px rgba(255,122,89,.35);font-weight:700}
 .btn:hover,.button:hover,button[type="submit"]:hover{filter:brightness(1.05)}
@@ -287,3 +287,8 @@ footer,.footer{background:#0b2a4a!important;color:#dceef2}
 footer a,.footer a{color:#ffffff}
 ::selection{background:#bfeef2;color:#0b2a4a}
 :is(button,a,select,input,textarea,summary):focus-visible{outline:3px solid #00a3b4;outline-offset:3px}
+
+/* Poprawka hero jasny premium: zdjęcie i biały tekst nagłówka. */
+main>section.hero-photo{background-color:#073b4c!important}
+.hero-photo h1,.hero-photo .hero-sub{color:#ffffff!important;text-shadow:0 2px 18px rgba(4,47,66,.55)}
+.dest .offer,.offer{background:#ffffff;border:1px solid #e3f0f2;border-radius:20px;box-shadow:0 12px 32px rgba(11,42,74,.09)}
