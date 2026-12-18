@@ -311,3 +311,36 @@ main>section.hero-photo{background-color:#073b4c!important}
 @media(max-width:680px){.hero-photo{background-position:center 76%!important}}
 
 .hero-photo{background-image:linear-gradient(90deg,rgba(4,47,66,.42),rgba(4,47,66,.10) 55%,rgba(4,47,66,0)),url('https://images.pexels.com/photos/2120356/pexels-photo-2120356.jpeg?auto=compress&cs=tinysrgb&w=1920&h=900&fit=crop&crop=bottom')!important;background-position:center!important}
+
+/* Przebudowa całej strony — wariant 1 jasny premium (18.12.2026). */
+html{scroll-behavior:smooth}
+body{font-size:17px;line-height:1.65;background:#ffffff}
+.wrap{width:min(1180px,calc(100% - 40px))}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(10px)}
+.header-inner{padding-block:14px}
+.header .brand{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.header nav{gap:4px}
+.header nav a{font-weight:600;padding:10px 14px}
+.header a[aria-label*="Facebooku"],.header a[aria-label*="Instagramie"]{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #bfe6ea;border-radius:50%;background:#ffffff;color:#007d8f}
+.header a[aria-label*="Facebooku"]:hover,.header a[aria-label*="Instagramie"]:hover{background:#00a3b4;color:#ffffff}
+.hero-photo h1{font-size:clamp(2.6rem,5.2vw,4.2rem);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.hero-photo .hero-sub,.hero-copy>p{font-size:1.2rem;max-width:620px}
+main>section{padding-block:72px}
+main>section.hero-photo{padding-block:76px 28px}
+main h2{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;font-weight:800;margin-bottom:18px}
+main h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;background:linear-gradient(90deg,#00a3b4,#ff8a5c);margin-top:14px}
+main h3{font-size:1.25rem;font-weight:750}
+main p{color:#405d6d}
+.dest,.legal,article{color:#173a52}
+.dest h1,.legal h1,article h1{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.1;font-weight:800}
+.dest h2,.legal h2,article h2{margin-top:44px}
+.dest img,.legal img,article img{border-radius:24px;box-shadow:0 18px 44px rgba(11,42,74,.14)}
+.offer{padding:24px;transition:transform .2s ease,box-shadow .2s ease}
+.offer:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(11,42,74,.15)}
+.offer .price,.offer strong{color:#e85d3d}
+#zapytanie form,form#zapytanie-form{background:#ffffff;border:1px solid #e3f0f2;border-radius:28px;box-shadow:0 24px 60px rgba(11,42,74,.12);padding:32px}
+label{font-weight:700;color:#0b2a4a}
+footer,.footer{padding-block:56px 40px}
+footer h2::after,.footer h2::after{display:none}
+footer a:hover,.footer a:hover{color:#7fe3ee}
+@media(max-width:680px){body{font-size:16px}main>section{padding-block:48px}main>section.hero-photo{padding-block:52px 20px}.wrap{width:calc(100% - 32px)}#zapytanie form,form#zapytanie-form{padding:22px;border-radius:22px}.header .brand{font-size:1.25rem}}
