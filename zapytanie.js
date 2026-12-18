@@ -1,11 +1,13 @@
-/* Formularz zapytania o wyjazd — strona statyczna, bez backendu.
-   Buduje wiadomość i otwiera program pocztowy (mailto) albo WhatsApp. */
+/* Formularz zapytania o wyjazd — wysyłka przez FormSubmit (AJAX)
+   na kontakt@trafionewakacje.ugu.pl, bez programu pocztowego klienta.
+   Przycisk WhatsApp działa jak dotychczas. */
 (function () {
   var form = document.getElementById('zapytanie-form');
   if (!form) return;
   var mailBtn = document.getElementById('zapytanie-mail');
   var waBtn = document.getElementById('zapytanie-wa');
   var err = document.getElementById('zapytanie-blad');
+  var status = document.getElementById('zapytanie-status');
   var kierunek = document.getElementById('zap-kierunek');
 
   // Wstępny wybór kierunku/kategorii z parametru URL (?kierunek=Turcja)
@@ -44,36 +46,95 @@
     return linie.join('\n');
   }
 
-  function odswiez() { if (err) err.style.display = 'none';
-    var tekst = wiadomosc();
-    if (mailBtn) mailBtn.href = 'mailto:kontakt@trafionewakacje.ugu.pl?subject=' +
-      encodeURIComponent('Zapytanie o wyjazd — Trafione Wakacje') +
-      '&body=' + encodeURIComponent(tekst);
-    if (waBtn) waBtn.href = 'https://wa.me/48790030389?text=' + encodeURIComponent(tekst);
+  function odswiez() {
+    if (err) err.style.display = 'none';
+    if (waBtn) waBtn.href = 'https://wa.me/48790030389?text=' + encodeURIComponent(wiadomosc());
+  }
+
+  function braki() {
+    var lista = [];
+    if (!val('zap-imie')) lista.push('imię');
+    if (!val('zap-kontakt')) lista.push('e-mail lub telefon do kontaktu');
+    var zgoda = document.getElementById('zap-zgoda');
+    if (!zgoda || !zgoda.checked) lista.push('zgoda na przetwarzanie danych');
+    return lista;
+  }
+
+  function pokazStatus(tekst, ok) {
+    if (!status) return;
+    status.textContent = tekst;
+    status.style.display = 'block';
+    status.style.background = ok ? '#e6f4ea' : '#fdecea';
+    status.style.color = ok ? '#14532d' : '#7f1d1d';
+    status.style.border = '1px solid ' + (ok ? '#34a853' : '#d93025');
   }
 
   function walidacja(ev) {
-    var braki = [];
-    if (!val('zap-imie')) braki.push('imię');
-    if (!val('zap-kontakt')) braki.push('e-mail lub telefon do kontaktu');
-    var zgoda = document.getElementById('zap-zgoda');
-    if (!zgoda || !zgoda.checked) braki.push('zgoda na przetwarzanie danych');
-    if (braki.length) {
+    var lista = braki();
+    if (lista.length) {
       ev.preventDefault();
       if (err) {
-        err.textContent = 'Uzupełnij wymagane pola: ' + braki.join(', ') + '.';
+        err.textContent = 'Uzupełnij proszę: ' + lista.join(', ') + '.';
         err.style.display = 'block';
       }
       return false;
     }
     if (err) err.style.display = 'none';
-    odswiez();
     return true;
   }
 
+  if (waBtn) waBtn.addEventListener('click', walidacja);
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!walidacja(ev)) return;
+    var honey = form.querySelector('[name="_honey"]');
+    var dane = {
+      name: val('zap-imie'),
+      email: val('zap-kontakt'),
+      kierunek: val('zap-kierunek'),
+      termin: val('zap-termin') || 'do ustalenia',
+      dorosli: val('zap-dorosli') || '2',
+      dzieci: val('zap-dzieci') || '0',
+      lotnisko: val('zap-lotnisko') || 'dowolne',
+      budzet: val('zap-budzet') ? val('zap-budzet') + ' zł' : 'do ustalenia',
+      wyzywienie: val('zap-wyzywienie'),
+      uwagi: val('zap-uwagi') || 'brak',
+      message: wiadomosc(),
+      _subject: 'Zapytanie o wyjazd — Trafione Wakacje',
+      _captcha: 'false',
+      _template: 'table',
+      _honey: honey ? honey.value : ''
+    };
+    var oryginalnyTekst = mailBtn ? mailBtn.textContent : '';
+    if (mailBtn) { mailBtn.disabled = true; mailBtn.textContent = 'Wysyłanie…'; }
+    pokazStatus('Wysyłanie zapytania…', true);
+    fetch('https://formsubmit.co/ajax/kontakt@trafionewakacje.ugu.pl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(dane)
+    }).then(function (odp) {
+      return odp.json().catch(function () { return {}; }).then(function (json) {
+        return { ok: odp.ok, json: json };
+      });
+    }).then(function (wynik) {
+      var sukces = wynik.ok && (wynik.json.success === true || wynik.json.success === 'true');
+      if (sukces) {
+        pokazStatus('Dziękujemy! Zapytanie zostało wysłane. Odezwę się najszybciej, jak to możliwe.', true);
+        form.reset();
+        odswiez();
+      } else {
+        var powod = (wynik.json && wynik.json.message) ? ' (' + wynik.json.message + ')' : '';
+        pokazStatus('Nie udało się wysłać zapytania' + powod + '. Spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
+      }
+    }).catch(function () {
+      pokazStatus('Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
+    }).finally(function () {
+      if (mailBtn) { mailBtn.disabled = false; mailBtn.textContent = oryginalnyTekst; }
+    });
+  });
+
   form.addEventListener('input', odswiez);
   form.addEventListener('change', odswiez);
-  if (mailBtn) mailBtn.addEventListener('click', walidacja);
-  if (waBtn) waBtn.addEventListener('click', walidacja);
   odswiez();
 })();
