@@ -88,7 +88,7 @@ const MERLINX_VCMS_URL = "";
   });
   document.querySelectorAll("[data-merlinx-criteria]").forEach(function (el) {
     el.addEventListener("click", function (e) {
-      var criteria = {};
+      var href = el.getAttribute("href") || ""; if (href.indexOf(".html") > -1) return; var criteria = {};
       try { criteria = JSON.parse(el.getAttribute("data-merlinx-criteria")); } catch (err) {}
       var des = document.getElementById("merlinx-des");
       if (criteria.des && des) for (var i = 0; i < des.options.length; i++)
