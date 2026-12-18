@@ -18,5 +18,3 @@ Wszystkie zdjęcia na stronie głównej pochodzą z serwisu Pexels i są używan
 | Kierunek Cypr | Dhillon JS | https://www.pexels.com/photo/bright-endless-ocean-with-many-loungers-on-beach-under-sky-4169113/ | Pexels License |
 | Kierunek Włochy | Small Steps | https://www.pexels.com/photo/positano-overlooking-the-city-19990863/ | Pexels License |
 | Kierunek Zanzibar | Benjamin Olivier Schaeuffele | https://www.pexels.com/photo/wide-angle-view-of-a-beach-house-by-the-shore-23325941/ | Pexels License |
-
-Zdjęcie w stopce (wojciech-wos-stopka.jpg) jest własnym zdjęciem właściciela serwisu.
