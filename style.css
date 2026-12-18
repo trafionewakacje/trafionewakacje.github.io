@@ -226,3 +226,15 @@ dialog::backdrop{background:#092a37a8}
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
 }
+/* Paleta wakacyjna: piasek/krem, turkus, koral, głęboki granat (18.12.2026). */
+:root{--ink:#102a43;--dark:#0e2f45;--green:#0e7c86;--ember:#cf4a26;--bright:#f4a950;--paper:#fbf3e4;--mint:#f3e5cf;--line:#e8d9bf;--muted:#526a72}
+body{background:var(--paper);color:var(--ink)}
+h2,h3{color:#102a43}
+.header{background:var(--dark);border-bottom:1px solid #1b4a63}
+.header nav a:hover,.saved-btn:hover{background:#174a63}
+.brand-color{color:#0e7c86}
+.header .brand-color{color:#ffd9a0}
+.sun{background:var(--bright);color:#5a3410}
+.saved-btn{border-color:#3d7186}
+:is(button,a,select,input,textarea,summary):focus-visible{outline:3px solid #cf4a26;outline-offset:3px}
+::selection{background:#f4a950;color:#102a43}
