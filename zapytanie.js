@@ -1,7 +1,8 @@
-/* Formularz zapytania o wyjazd — wysyłka przez FormSubmit (AJAX)
-   na kontakt@trafionewakacje.ugu.pl, bez programu pocztowego klienta.
-   Walidacja wymaganych pól działa PRZED wysyłką. Przycisk jest zawsze
-   przywracany po błędzie walidacji, sieci lub usługi FormSubmit. */
+/* Formularz zapytania o wyjazd — standardowy POST FormSubmit
+   na kontakt@trafionewakacje.ugu.pl z przekierowaniem (_next)
+   na własną stronę podziękowania dziekujemy.html.
+   AJAX FormSubmit okazał się wolny i zawodny (30–60+ s, Server Error),
+   dlatego wysyłka omija AJAX/CORS. Walidacja działa PRZED wysyłką. */
 (function () {
   var form = document.getElementById('zapytanie-form');
   if (!form) return;
@@ -110,58 +111,26 @@
     ev.preventDefault();
     if (wysylanie) return;
     if (!walidacja()) return;
-    var honey = form.querySelector('[name="_honey"]');
-    var dane = {
-      name: val('zap-imie'),
-      email: val('zap-email'),
-      telefon: val('zap-telefon'),
-      kierunek: val('zap-kierunek'),
-      termin: val('zap-termin') || 'do ustalenia',
-      dorosli: val('zap-dorosli') || '2',
-      dzieci: val('zap-dzieci') || '0',
-      lotnisko: val('zap-lotnisko') || 'dowolne',
-      budzet: val('zap-budzet') ? val('zap-budzet') + ' zł' : 'do ustalenia',
-      wyzywienie: val('zap-wyzywienie'),
-      uwagi: val('zap-uwagi') || 'brak',
-      message: wiadomosc(),
-      _subject: 'Zapytanie o wyjazd — Trafione Wakacje',
-      _captcha: 'false',
-      _template: 'table',
-      _honey: honey ? honey.value : ''
-    };
+    // Pełna treść zapytania jako ukryte pole wiadomosc (obok pól formularza).
+    var ukryte = form.querySelector('[name="wiadomosc"]');
+    if (!ukryte) {
+      ukryte = document.createElement('input');
+      ukryte.type = 'hidden';
+      ukryte.name = 'wiadomosc';
+      form.appendChild(ukryte);
+    }
+    ukryte.value = wiadomosc();
     wysylanie = true;
     if (mailBtn) { mailBtn.disabled = true; mailBtn.textContent = 'Wysyłanie…'; }
-    pokazStatus('Wysyłanie zapytania…', true);
-    var kontroler = ('AbortController' in window) ? new AbortController() : null;
-    var limit = kontroler ? setTimeout(function () { kontroler.abort(); }, 90000) : null;
-    fetch('https://formsubmit.co/ajax/kontakt@trafionewakacje.ugu.pl', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(dane),
-      signal: kontroler ? kontroler.signal : undefined
-    }).then(function (odp) {
-      return odp.json().catch(function () { return {}; }).then(function (json) {
-        return { ok: odp.ok, json: json };
-      });
-    }).then(function (wynik) {
-      var sukces = wynik.ok && (wynik.json.success === true || wynik.json.success === 'true');
-      if (sukces) {
-        pokazStatus('Dziękujemy! Zapytanie zostało wysłane. Odezwę się najszybciej, jak to możliwe.', true);
-        form.reset();
-        odswiez();
-      } else {
-        var powod = (wynik.json && wynik.json.message) ? ' (' + wynik.json.message + ')' : '';
-        pokazStatus('Nie udało się wysłać zapytania' + powod + '. Spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
-      }
-    }).catch(function (blad) {
-      var przekroczono = blad && blad.name === 'AbortError';
-      pokazStatus(przekroczono
-        ? 'Wysyłka trwa zbyt długo i została przerwana. Spróbuj ponownie albo wyślij zapytanie przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.'
-        : 'Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie albo wyślij je przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
-    }).finally(function () {
-      if (limit) clearTimeout(limit);
+    pokazStatus('Wysyłanie zapytania… Może to potrwać kilkanaście sekund — nie zamykaj strony, za chwilę pojawi się potwierdzenie.', true);
+    // Jeśli po 30 s nadal jesteśmy na tej stronie, pokaż alternatywę i odblokuj przycisk.
+    setTimeout(function () {
+      pokazStatus('Wysyłka trwa dłużej niż zwykle. Jeśli potwierdzenie się nie pojawi, wyślij zapytanie przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
       przywrocPrzycisk();
-    });
+    }, 30000);
+    // Standardowy POST FormSubmit; po przyjęciu zgłoszenia usługa
+    // przekieruje na dziekujemy.html (pole _next w formularzu).
+    form.submit();
   });
 
   form.addEventListener('input', odswiez);
