@@ -44,7 +44,7 @@
     return linie.join('\n');
   }
 
-  function odswiez() {
+  function odswiez() { if (err) err.style.display = 'none';
     var tekst = wiadomosc();
     if (mailBtn) mailBtn.href = 'mailto:kontakt@trafionewakacje.ugu.pl?subject=' +
       encodeURIComponent('Zapytanie o wyjazd — Trafione Wakacje') +
