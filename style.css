@@ -238,3 +238,11 @@ h2,h3{color:#102a43}
 .saved-btn{border-color:#3d7186}
 :is(button,a,select,input,textarea,summary):focus-visible{outline:3px solid #cf4a26;outline-offset:3px}
 ::selection{background:#f4a950;color:#102a43}
+/* Jasny piaskowy pasek nagłówka (18.12.2026). */
+.header{background:#fbf3e4;color:#102a43;border-bottom:1px solid #e8d9bf;box-shadow:0 1px 0 #f3e5cf}
+.header .brand{color:#102a43}
+.header .brand-color{color:#0b5e66}
+.header nav a{color:#102a43}
+.header nav a:hover{background:#e6f2f2;color:#0b5e66}
+.saved-btn{color:#102a43;border-color:#d9c9a8;background:#fffaf0}
+.saved-btn:hover{background:#e6f2f2;color:#0b5e66}
