@@ -246,3 +246,4 @@ h2,h3{color:#102a43}
 .header nav a:hover{background:#e6f2f2;color:#0b5e66}
 .saved-btn{color:#102a43;border-color:#d9c9a8;background:#fffaf0}
 .saved-btn:hover{background:#e6f2f2;color:#0b5e66}
+.dest img.hero{height:auto;max-height:520px;object-fit:cover}
