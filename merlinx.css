@@ -1,0 +1,26 @@
+/* Trafione Wakacje — style sekcji MerlinX MVP */
+.merlinx-search{background:#fff;border-radius:18px;box-shadow:0 18px 45px rgba(0,40,70,.18);padding:22px;margin:26px auto;max-width:1120px;text-align:left}
+.merlinx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.merlinx-tab{border:2px solid #d7e6f2;background:#f2f8fc;color:#064e7a;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.merlinx-tab.active{background:#0077b6;border-color:#0077b6;color:#fff}
+.merlinx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.merlinx-field{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#173a4d;font-size:14px}
+.merlinx-field select,.merlinx-field input{padding:12px;border:1px solid #c9d9e6;border-radius:10px;font-size:15px;background:#fff;width:100%}
+.merlinx-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.merlinx-submit{background:#2a9d3f;color:#fff;border:0;border-radius:12px;padding:14px 34px;font-size:17px;font-weight:800;cursor:pointer}
+.merlinx-submit:hover{background:#238735}
+.merlinx-more-btn{background:none;border:0;color:#0077b6;font-weight:700;cursor:pointer;font-size:15px;text-decoration:underline}
+.merlinx-message{margin-top:16px;background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;color:#5c4a12;line-height:1.55}
+.merlinx-message a{color:#0077b6;font-weight:700}
+.organizers{max-width:1120px;margin:8px auto 0;padding:18px 10px;text-align:center}
+.organizers p{color:#5a7182;margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.organizers ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:0;padding:0;font-weight:800;color:#33566b;font-size:17px}
+.cat-grid,.dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1120px;margin:0 auto;padding:0 16px}
+.cat-card,.dest-card{display:block;background:#fff;border:1px solid #e1edf5;border-radius:16px;padding:22px;text-decoration:none;color:#173a4d;box-shadow:0 6px 18px rgba(0,40,70,.06)}
+.cat-card:hover,.dest-card:hover{box-shadow:0 12px 26px rgba(0,40,70,.12)}
+.cat-card h3,.dest-card h3{margin:0 0 8px;color:#0077b6;font-size:21px}
+.cat-card p,.dest-card p{margin:0;color:#5a7182;line-height:1.5}
+.cat-card .cta,.dest-card .cta{display:inline-block;margin-top:12px;font-weight:700;color:#2a9d3f}
+.inspiration-note{max-width:1120px;margin:14px auto 0;color:#5a7182;font-size:14px;text-align:center;padding:0 16px}
+.footer-photo{max-width:520px;width:100%;border-radius:14px;margin:14px auto;display:block}
+@media(max-width:640px){.merlinx-search{padding:16px}.merlinx-submit{width:100%}}
