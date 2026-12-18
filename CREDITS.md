@@ -18,3 +18,13 @@ Wszystkie zdjęcia na stronie głównej pochodzą z serwisu Pexels i są używan
 | Kierunek Cypr | Dhillon JS | https://www.pexels.com/photo/bright-endless-ocean-with-many-loungers-on-beach-under-sky-4169113/ | Pexels License |
 | Kierunek Włochy | Small Steps | https://www.pexels.com/photo/positano-overlooking-the-city-19990863/ | Pexels License |
 | Kierunek Zanzibar | Benjamin Olivier Schaeuffele | https://www.pexels.com/photo/wide-angle-view-of-a-beach-house-by-the-shore-23325941/ | Pexels License |
+
+
+## Artykuły poradnikowe (styczeń 2027)
+
+| Miejsce na stronie | Autor | Źródło (strona zdjęcia) | Licencja |
+|---|---|---|---|
+| Poradnik: first-minute-2027.html (hero + og:image) | Caner B | https://www.pexels.com/photo/vibrant-beach-scene-with-colorful-umbrellas-33292561/ | Pexels License |
+| Poradnik: ferie-zimowe-w-sloncu.html (hero + og:image) | Kelly | https://www.pexels.com/photo/back-view-of-family-holding-hands-while-standing-on-beach-9149422/ | Pexels License |
+| Poradnik: egipt-zima-hurghada-czy-marsa-alam.html (hero + og:image) | Stephan Ernst | https://www.pexels.com/photo/vibrant-coral-reef-in-marsa-alam-egypt-31895961/ | Pexels License |
+| Poradnik: city-break-luty.html (hero + og:image) | Shlok Rana | https://www.pexels.com/photo/charming-evening-street-in-rome-filled-with-visitors-38351107/ | Pexels License |
