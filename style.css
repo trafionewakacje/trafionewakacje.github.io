@@ -247,3 +247,18 @@ h2,h3{color:#102a43}
 .saved-btn{color:#102a43;border-color:#d9c9a8;background:#fffaf0}
 .saved-btn:hover{background:#e6f2f2;color:#0b5e66}
 .dest img.hero{height:auto;max-height:520px;object-fit:cover}
+
+/* Poprawki mobilne 360–430 px (18.12.2026): brak poziomego przewijania, menu zawijane, cele dotykowe min. 44 px. */
+@media (max-width: 680px) {
+  html, body { overflow-x: clip }
+  body { padding-bottom: 84px }
+  img, iframe, video, table { max-width: 100% }
+  .header-inner { gap: 6px 10px }
+  .header nav { flex-wrap: wrap; justify-content: center; gap: 2px 4px; overflow-x: visible }
+  .header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px }
+  .saved-btn { min-height: 44px }
+  footer a, .footer a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; overflow-wrap: anywhere }
+  input, select, textarea { font-size: 16px }
+  input:not([type="checkbox"]):not([type="radio"]), select, button { min-height: 44px }
+  a[aria-label="Napisz na WhatsApp"] { right: 12px !important; bottom: 12px !important; padding: 12px 16px !important; font-size: .95rem !important }
+}
