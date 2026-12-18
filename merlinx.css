@@ -50,3 +50,13 @@ section.hero-photo{position:relative;inset:auto;width:auto;height:auto;z-index:a
 .cat-card .cta,.dest-card .cta{color:#b53d1f}
 .inspiration-note{color:#526a72}
 .card-img{background:#f3e5cf}
+
+/* Poprawki mobilne wyszukiwarki i kart (18.12.2026). */
+@media (max-width: 640px) {
+  .merlinx-grid { grid-template-columns: 1fr }
+  .merlinx-tab { min-height: 44px }
+  .merlinx-field select, .merlinx-field input { min-height: 48px; font-size: 16px; width: 100% }
+  .merlinx-more-btn { min-height: 44px; padding: 10px 4px }
+  .cat-grid, .dest-grid { grid-template-columns: 1fr }
+  .organizers ul { gap: 6px 16px }
+}
