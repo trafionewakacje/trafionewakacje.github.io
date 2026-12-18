@@ -28,3 +28,5 @@
 .hero-photo{background-size:cover;background-position:center}
 
 
+section.hero-photo{position:relative;inset:auto;width:auto;height:auto;z-index:auto;object-fit:initial}
+
