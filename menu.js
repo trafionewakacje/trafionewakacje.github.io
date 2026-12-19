@@ -4,7 +4,7 @@
   function init() {
     var inner = document.querySelector('.header-inner') || document.querySelector('.wrap.legal-header');
     if (!inner || inner.querySelector('.menu-toggle')) return;
-    var nav = inner.querySelector('.nav');
+    var nav = inner.querySelector('nav');
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'menu-toggle';

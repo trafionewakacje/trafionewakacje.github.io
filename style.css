@@ -361,9 +361,9 @@ footer a:hover,.footer a:hover{color:#7fe3ee}
   .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-open .menu-toggle span:nth-child(2){opacity:0}
   .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .header-inner.menu-ready .nav{order:5;flex:1 1 100%;display:none;flex-direction:column;align-items:stretch;gap:2px;margin-top:8px;padding:10px 2px 4px;border-top:1px solid #d7e5ea}
-  .header-inner.menu-ready.menu-open .nav{display:flex}
-  .header-inner.menu-ready .nav a{padding:11px 10px;border-radius:10px;font-size:1rem}
+  .header-inner.menu-ready nav{order:5;flex:1 1 100%;display:none;flex-direction:column;align-items:stretch;gap:2px;margin-top:8px;padding:10px 2px 4px;border-top:1px solid #d7e5ea}
+  .header-inner.menu-ready.menu-open nav{display:flex}
+  .header-inner.menu-ready nav a{padding:11px 10px;border-radius:10px;font-size:1rem}
   .header-inner.menu-ready .saved-btn{order:6;flex:1 1 100%;display:none;justify-content:center;margin:8px 0 6px}
   .header-inner.menu-ready.menu-open .saved-btn{display:inline-flex}
   .header-inner.menu-ready>span>a:not([aria-label]),.wrap.legal-header.menu-ready>span>a:not([aria-label]){order:5;flex:1 1 100%;display:none;margin-top:8px;padding:12px 10px;border-top:1px solid #d7e5ea;color:#0b2a4a;font-weight:700}
