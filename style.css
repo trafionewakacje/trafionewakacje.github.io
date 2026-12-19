@@ -350,10 +350,10 @@ footer a:hover,.footer a:hover{color:#7fe3ee}
 @media(max-width:820px){
   html,body{overflow-x:clip}
   .header{min-height:0}
-  .header-inner.menu-ready,.wrap.legal-header.menu-ready{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0;width:calc(100% - 24px);min-height:0;padding-block:8px}
-  .header-inner.menu-ready .brand,.wrap.legal-header.menu-ready .brand{order:1;flex:1 1 auto;min-width:0;gap:7px;font-size:1.12rem;white-space:nowrap}
+  .js-menu .header-inner,.js-menu .wrap.legal-header{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0;width:calc(100% - 24px);min-height:0;padding-block:8px}
+  .js-menu .header-inner .brand,.js-menu .wrap.legal-header .brand{order:1;flex:1 1 auto;min-width:0;gap:7px;font-size:1.12rem;white-space:nowrap}
   .brand .sun{width:32px;height:32px;flex:0 0 auto;font-size:18px}
-  .header-inner.menu-ready>span,.wrap.legal-header.menu-ready>span{display:contents !important}
+  .js-menu .header-inner>span,.js-menu .wrap.legal-header>span{display:contents !important}
   .header a[aria-label*="Facebook"],.header a[aria-label*="Instagram"]{order:2;width:34px !important;height:34px !important;flex:0 0 auto}
   .header a[aria-label*="Instagram"]{order:3}
   .menu-toggle{order:4;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:40px;height:40px;flex:0 0 auto;padding:0;border:1px solid #cfe0e7;border-radius:50%;background:#fff;cursor:pointer}
@@ -361,20 +361,20 @@ footer a:hover,.footer a:hover{color:#7fe3ee}
   .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-open .menu-toggle span:nth-child(2){opacity:0}
   .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .header-inner.menu-ready nav{order:5;flex:1 1 100%;display:none;flex-direction:column;align-items:stretch;gap:2px;margin-top:8px;padding:10px 2px 4px;border-top:1px solid #d7e5ea}
-  .header-inner.menu-ready.menu-open nav{display:flex}
-  .header-inner.menu-ready nav a{padding:11px 10px;border-radius:10px;font-size:1rem}
-  .header-inner.menu-ready .saved-btn{order:6;flex:1 1 100%;display:none;justify-content:center;margin:8px 0 6px}
-  .header-inner.menu-ready.menu-open .saved-btn{display:inline-flex}
-  .header-inner.menu-ready>span>a:not([aria-label]),.wrap.legal-header.menu-ready>span>a:not([aria-label]){order:5;flex:1 1 100%;display:none;margin-top:8px;padding:12px 10px;border-top:1px solid #d7e5ea;color:#0b2a4a;font-weight:700}
-  .header-inner.menu-ready.menu-open>span>a:not([aria-label]),.wrap.legal-header.menu-ready.menu-open>span>a:not([aria-label]){display:block}
+  .js-menu .header-inner nav{order:5;flex:1 1 100%;display:none;flex-direction:column;align-items:stretch;gap:2px;margin-top:8px;padding:10px 2px 4px;border-top:1px solid #d7e5ea}
+  .js-menu .header-inner.menu-open nav{display:flex}
+  .js-menu .header-inner nav a{padding:11px 10px;border-radius:10px;font-size:1rem}
+  .js-menu .header-inner .saved-btn{order:6;flex:1 1 100%;display:none;justify-content:center;margin:8px 0 6px}
+  .js-menu .header-inner.menu-open .saved-btn{display:inline-flex}
+  .js-menu .header-inner>span>a:not([aria-label]),.js-menu .wrap.legal-header>span>a:not([aria-label]){order:5;flex:1 1 100%;display:none;margin-top:8px;padding:12px 10px;border-top:1px solid #d7e5ea;color:#0b2a4a;font-weight:700}
+  .js-menu .header-inner.menu-open>span>a:not([aria-label]),.js-menu .wrap.legal-header.menu-open>span>a:not([aria-label]){display:block}
   main>section.hero-photo{padding-block:30px 18px}
   .hero-photo h1{font-size:2.15rem}
   #zapytanie form,form#zapytanie-form{padding:20px;border-radius:22px}
 }
 @media(max-width:380px){
-  .header-inner.menu-ready,.wrap.legal-header.menu-ready{column-gap:6px}
-  .header-inner.menu-ready .brand,.wrap.legal-header.menu-ready .brand{font-size:1rem;gap:6px}
+  .js-menu .header-inner,.js-menu .wrap.legal-header{column-gap:6px}
+  .js-menu .header-inner .brand,.js-menu .wrap.legal-header .brand{font-size:1rem;gap:6px}
   .brand .sun{width:28px;height:28px;font-size:16px}
   .header a[aria-label*="Facebook"],.header a[aria-label*="Instagram"]{width:32px !important;height:32px !important}
   .menu-toggle{width:38px;height:38px}
