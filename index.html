@@ -38,11 +38,12 @@
     .wyszukiwarka-zakladka:hover { border-color: #00a3b4; color: #00798a; }
     .wyszukiwarka-zakladka.is-active { background: #00a3b4; border-color: #00a3b4; color: #ffffff; box-shadow: 0 8px 18px rgba(0, 163, 180, .35); }
     .wyszukiwarka-zakladka:focus-visible { outline: 3px solid rgba(0, 163, 180, .45); outline-offset: 2px; }
-    .wyszukiwarka-siatka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .wyszukiwarka-siatka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .wyszukiwarka-pole input[type="date"] { min-height: 50px; }
     .wyszukiwarka-pole { display: flex; flex-direction: column; gap: 7px; min-width: 0; position: relative; }
     .wyszukiwarka-pole > label, .wyszukiwarka-etykieta { font-size: .82rem; font-weight: 800; letter-spacing: .02em; color: #0b2a4a; }
-    .wyszukiwarka-pole select, .wyszukiwarka-podrozni-przycisk, .wyszukiwarka-panel select { width: 100%; min-height: 50px; padding: 13px 14px; border: 1.5px solid #d7e6ea; border-radius: 12px; background: #f7fbfc; color: #0b2a4a; font: inherit; font-size: 1rem; }
-    .wyszukiwarka-pole select:focus, .wyszukiwarka-podrozni-przycisk:focus-visible, .wyszukiwarka-panel select:focus { outline: 3px solid rgba(0, 163, 180, .25); border-color: #00a3b4; }
+    .wyszukiwarka-pole select, .wyszukiwarka-pole input[type="date"], .wyszukiwarka-podrozni-przycisk, .wyszukiwarka-panel select { width: 100%; min-height: 50px; padding: 13px 14px; border: 1.5px solid #d7e6ea; border-radius: 12px; background: #f7fbfc; color: #0b2a4a; font: inherit; font-size: 1rem; }
+    .wyszukiwarka-pole select:focus, .wyszukiwarka-pole input[type="date"]:focus, .wyszukiwarka-podrozni-przycisk:focus-visible, .wyszukiwarka-panel select:focus { outline: 3px solid rgba(0, 163, 180, .25); border-color: #00a3b4; }
     .wyszukiwarka-podrozni-przycisk { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; }
     .wyszukiwarka-podrozni-strzalka { color: #00a3b4; font-weight: 800; }
     .wyszukiwarka-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(320px, 90vw); display: grid; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #d7e6ea; border-radius: 16px; box-shadow: 0 20px 44px rgba(11, 42, 74, .22); }
@@ -59,7 +60,8 @@
     @media (max-width: 640px) {
       .wyszukiwarka { padding: 18px; border-radius: 20px; }
       .wyszukiwarka .wyszukiwarka-przycisk { padding: 15px 16px; }
-      .wyszukiwarka-siatka { grid-template-columns: 1fr; }
+      .wyszukiwarka-siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .wyszukiwarka-pole select, .wyszukiwarka-pole input[type="date"], .wyszukiwarka-podrozni-przycisk { padding: 12px 10px; }
       .wyszukiwarka-zakladka { flex: 1 1 42%; padding: 10px 8px; text-align: center; }
       .wyszukiwarka-panel { width: 100%; }
     }
@@ -148,23 +150,31 @@
               </select>
             </div>
             <div class="wyszukiwarka-pole">
-              <label for="wyszukiwarka-termin">Termin i noce</label>
-              <select id="wyszukiwarka-termin" name="termin">
-                <option selected>Dowolny termin</option>
-                <option>Grudzień 2026 – 7 nocy</option>
-                <option>Styczeń 2027 – 7 nocy</option>
-                <option>Luty 2027 – 7 nocy</option>
-                <option>Marzec 2027 – 7 nocy</option>
-                <option>Kwiecień 2027 – 7 nocy</option>
-                <option>Maj 2027 – 7 nocy</option>
-                <option>Czerwiec 2027 – 7 nocy</option>
-                <option>Lipiec 2027 – 7 nocy</option>
-                <option>Sierpień 2027 – 7 nocy</option>
-                <option>Wrzesień 2027 – 7 nocy</option>
-                <option>Październik 2027 – 7 nocy</option>
-                <option>Dowolny miesiąc – 3–5 nocy</option>
-                <option>Dowolny miesiąc – 10–14 nocy</option>
-                <option>Dowolny miesiąc – powyżej 14 nocy</option>
+              <label for="wyszukiwarka-termin-od">Termin od</label>
+              <input type="date" id="wyszukiwarka-termin-od" name="termin-od">
+            </div>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-termin-do">Termin do</label>
+              <input type="date" id="wyszukiwarka-termin-do" name="termin-do">
+            </div>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-noce">Ilość nocy</label>
+              <select id="wyszukiwarka-noce" name="noce">
+                <option value="1">1 noc</option>
+                <option value="2">2 noce</option>
+                <option value="3">3 noce</option>
+                <option value="4">4 noce</option>
+                <option value="5">5 nocy</option>
+                <option value="6">6 nocy</option>
+                <option value="7" selected>7 nocy</option>
+                <option value="8">8 nocy</option>
+                <option value="9">9 nocy</option>
+                <option value="10">10 nocy</option>
+                <option value="11">11 nocy</option>
+                <option value="12">12 nocy</option>
+                <option value="13">13 nocy</option>
+                <option value="14">14 nocy</option>
+                
               </select>
             </div>
             <div class="wyszukiwarka-pole">
@@ -300,6 +310,11 @@
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      function dataISO(data) { return data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0') + '-' + String(data.getDate()).padStart(2, '0'); }
+      function formatujDate(wartoscDaty) { if (!wartoscDaty) return 'do ustalenia'; var czesci = wartoscDaty.split('-'); return czesci.length === 3 ? czesci[2] + '.' + czesci[1] + '.' + czesci[0] : wartoscDaty; }
+      function tekstNocy(liczba) { var n = parseInt(liczba, 10) || 7; return n + (n === 1 ? ' noc' : (n >= 2 && n <= 4 ? ' noce' : ' nocy')); }
+      function ustawMinimalneDaty() { var dzis = dataISO(new Date()); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); if (od) od.min = dzis; if (doDaty) doDaty.min = od && od.value > dzis ? od.value : dzis; }
+      function sprawdzDaty() { ustawMinimalneDaty(); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); return (!od || od.checkValidity()) && (!doDaty || doDaty.checkValidity()); }
       function wiekDzieci() {
         var wynik = [];
         document.querySelectorAll('.wyszukiwarka-wiek-dziecka').forEach(function (select) {
@@ -368,7 +383,9 @@
           kategoria: wartosc('wyszukiwarka-kategoria') || 'Wszystkie',
           wylot: wartosc('wyszukiwarka-wylot'),
           kierunek: wartosc('wyszukiwarka-kierunek'),
-          termin: wartosc('wyszukiwarka-termin'),
+          terminOd: wartosc('wyszukiwarka-termin-od'),
+        terminDo: wartosc('wyszukiwarka-termin-do'),
+        noce: wartosc('wyszukiwarka-noce'),
           budzet: wartosc('wyszukiwarka-budzet'),
           podrozni: podsumowaniePodroznych(),
           wyzywienie: wartosc('wyszukiwarka-wyzywienie')
@@ -381,7 +398,7 @@
         else if (k.kategoria === 'Last minute') kierunek = 'Last Minute';
         else if (k.kategoria === 'All Inclusive') kierunek = 'All Inclusive';
         ustawWartosc('zap-kierunek', kierunek);
-        ustawWartosc('zap-termin', k.termin);
+        ustawWartosc('zap-termin', 'od ' + formatujDate(k.terminOd) + ' do ' + formatujDate(k.terminDo) + ', ' + tekstNocy(k.noce));
         ustawWartosc('zap-dorosli', wartosc('wyszukiwarka-dorosli'));
         ustawWartosc('zap-dzieci', wartosc('wyszukiwarka-dzieci'));
         ustawWartosc('zap-lotnisko', k.wylot);
@@ -390,7 +407,7 @@
         var wyzywienia = { 'Dowolne': 'Dowolne', 'All inclusive': 'All inclusive', 'Śniadania': 'Śniadanie', 'Śniadania i obiadokolacje': 'Śniadanie i obiadokolacja', 'Bez wyżywienia': 'Bez wyżywienia' };
         ustawWartosc('zap-wyzywienie', wyzywienia[k.wyzywienie] || 'Dowolne');
         var naglowek = 'Kryteria z wyszukiwarki:';
-        var blok = [naglowek, 'Kategoria: ' + k.kategoria, 'Wylot / wyjazd z: ' + k.wylot, 'Kierunek: ' + k.kierunek, 'Termin i noce: ' + k.termin, 'Budżet za osobę: ' + k.budzet, 'Podróżni: ' + k.podrozni, 'Wyżywienie: ' + k.wyzywienie].join(NL);
+        var blok = [naglowek, 'Kategoria: ' + k.kategoria, 'Wylot / wyjazd z: ' + k.wylot, 'Kierunek: ' + k.kierunek, 'Termin od: ' + formatujDate(k.terminOd), 'Termin do: ' + formatujDate(k.terminDo), 'Ilość nocy: ' + tekstNocy(k.noce), 'Budżet za osobę: ' + k.budzet, 'Podróżni: ' + k.podrozni, 'Wyżywienie: ' + k.wyzywienie].join(NL);
         var uwagi = pole('zap-uwagi');
         if (uwagi) {
           var obecna = uwagi.value.trim();
@@ -443,8 +460,14 @@
         if (dorosli) dorosli.addEventListener('change', odswiezPodsumowanie);
         if (dzieci) dzieci.addEventListener('change', odswiezWiek);
         odswiezPodsumowanie();
-        var formularz = pole('wyszukiwarka-form');
+        ustawMinimalneDaty();
+      var terminOd = pole('wyszukiwarka-termin-od');
+      var terminDo = pole('wyszukiwarka-termin-do');
+      if (terminOd) terminOd.addEventListener('change', function () { ustawMinimalneDaty(); if (terminDo && terminDo.value && terminOd.value && terminDo.value < terminOd.value) terminDo.value = terminOd.value; });
+      if (terminDo) terminDo.addEventListener('change', ustawMinimalneDaty);
+      var formularz = pole('wyszukiwarka-form');
         if (formularz) formularz.addEventListener('submit', function (zdarzenie) {
+        if (!sprawdzDaty()) { zdarzenie.preventDefault(); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); if (od && !od.checkValidity()) od.reportValidity(); else if (doDaty) doDaty.reportValidity(); return; }
           zdarzenie.preventDefault();
           zamknijPanel();
           przejdzDoZapytania();
