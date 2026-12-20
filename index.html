@@ -158,22 +158,22 @@
               <input type="date" id="wyszukiwarka-termin-do" name="termin-do">
             </div>
             <div class="wyszukiwarka-pole">
-              <label for="wyszukiwarka-noce">Ilość</label>
-              <select id="wyszukiwarka-noce" name="noce">
-                <option value="1">1 noc</option>
-                <option value="2">2 noce</option>
-                <option value="3">3 noce</option>
-                <option value="4">4 noce</option>
-                <option value="5">5 nocy</option>
-                <option value="6">6 nocy</option>
-                <option value="7" selected>7 nocy</option>
-                <option value="8">8 nocy</option>
-                <option value="9">9 nocy</option>
-                <option value="10">10 nocy</option>
-                <option value="11">11 nocy</option>
-                <option value="12">12 nocy</option>
-                <option value="13">13 nocy</option>
-                <option value="14">14 nocy</option>
+              <label for="wyszukiwarka-dni">Ilość dni</label>
+              <select id="wyszukiwarka-dni" name="dni">
+                <option value="1">1 dzień</option>
+                <option value="2">2 dni</option>
+                <option value="3">3 dni</option>
+                <option value="4">4 dni</option>
+                <option value="5">5 dni</option>
+                <option value="6">6 dni</option>
+                <option value="7" selected>7 dni</option>
+                <option value="8">8 dni</option>
+                <option value="9">9 dni</option>
+                <option value="10">10 dni</option>
+                <option value="11">11 dni</option>
+                <option value="12">12 dni</option>
+                <option value="13">13 dni</option>
+                <option value="14">14 dni</option>
                 
               </select>
             </div>
@@ -312,7 +312,7 @@
       }
       function dataISO(data) { return data.getFullYear() + '-' + String(data.getMonth() + 1).padStart(2, '0') + '-' + String(data.getDate()).padStart(2, '0'); }
       function formatujDate(wartoscDaty) { if (!wartoscDaty) return 'do ustalenia'; var czesci = wartoscDaty.split('-'); return czesci.length === 3 ? czesci[2] + '.' + czesci[1] + '.' + czesci[0] : wartoscDaty; }
-      function tekstNocy(liczba) { var n = parseInt(liczba, 10) || 7; return n + (n === 1 ? ' noc' : (n >= 2 && n <= 4 ? ' noce' : ' nocy')); }
+      function tekstDni(liczba) { var n = parseInt(liczba, 10) || 7; return n + (n === 1 ? ' dzień' : ' dni'); }
       function ustawMinimalneDaty() { var dzis = dataISO(new Date()); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); if (od) od.min = dzis; if (doDaty) doDaty.min = od && od.value > dzis ? od.value : dzis; }
       function sprawdzDaty() { ustawMinimalneDaty(); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); return (!od || od.checkValidity()) && (!doDaty || doDaty.checkValidity()); }
       function wiekDzieci() {
@@ -385,7 +385,7 @@
           kierunek: wartosc('wyszukiwarka-kierunek'),
           terminOd: wartosc('wyszukiwarka-termin-od'),
         terminDo: wartosc('wyszukiwarka-termin-do'),
-        noce: wartosc('wyszukiwarka-noce'),
+        dni: wartosc('wyszukiwarka-dni'),
           budzet: wartosc('wyszukiwarka-budzet'),
           podrozni: podsumowaniePodroznych(),
           wyzywienie: wartosc('wyszukiwarka-wyzywienie')
@@ -398,7 +398,7 @@
         else if (k.kategoria === 'Last minute') kierunek = 'Last Minute';
         else if (k.kategoria === 'All Inclusive') kierunek = 'All Inclusive';
         ustawWartosc('zap-kierunek', kierunek);
-        ustawWartosc('zap-termin', 'od ' + formatujDate(k.terminOd) + ' do ' + formatujDate(k.terminDo) + ', ' + tekstNocy(k.noce));
+        ustawWartosc('zap-termin', 'od ' + formatujDate(k.terminOd) + ' do ' + formatujDate(k.terminDo) + ', ' + tekstDni(k.dni));
         ustawWartosc('zap-dorosli', wartosc('wyszukiwarka-dorosli'));
         ustawWartosc('zap-dzieci', wartosc('wyszukiwarka-dzieci'));
         ustawWartosc('zap-lotnisko', k.wylot);
@@ -407,7 +407,7 @@
         var wyzywienia = { 'Dowolne': 'Dowolne', 'All inclusive': 'All inclusive', 'Śniadania': 'Śniadanie', 'Śniadania i obiadokolacje': 'Śniadanie i obiadokolacja', 'Bez wyżywienia': 'Bez wyżywienia' };
         ustawWartosc('zap-wyzywienie', wyzywienia[k.wyzywienie] || 'Dowolne');
         var naglowek = 'Kryteria z wyszukiwarki:';
-        var blok = [naglowek, 'Kategoria: ' + k.kategoria, 'Wylot / wyjazd z: ' + k.wylot, 'Kierunek: ' + k.kierunek, 'Termin od: ' + formatujDate(k.terminOd), 'Termin do: ' + formatujDate(k.terminDo), 'Ilość nocy: ' + tekstNocy(k.noce), 'Budżet za osobę: ' + k.budzet, 'Podróżni: ' + k.podrozni, 'Wyżywienie: ' + k.wyzywienie].join(NL);
+        var blok = [naglowek, 'Kategoria: ' + k.kategoria, 'Wylot / wyjazd z: ' + k.wylot, 'Kierunek: ' + k.kierunek, 'Termin od: ' + formatujDate(k.terminOd), 'Termin do: ' + formatujDate(k.terminDo), 'Ilość dni: ' + tekstDni(k.dni), 'Budżet za osobę: ' + k.budzet, 'Podróżni: ' + k.podrozni, 'Wyżywienie: ' + k.wyzywienie].join(NL);
         var uwagi = pole('zap-uwagi');
         if (uwagi) {
           var obecna = uwagi.value.trim();
