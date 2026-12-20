@@ -28,9 +28,44 @@
   <script>document.documentElement.classList.add('js-menu');</script>
   <script src="menu.js?v=2" defer></script>
   <link rel="stylesheet" href="privacy.css?v=7">
-  <link rel="stylesheet" href="merlinx.css?v=8">
+  <style>
+    /* Wyszukiwarka na stronie głównej (projekt zaakceptowany 20.12) */
+    .wyszukiwarka, .wyszukiwarka * { box-sizing: border-box; }
+    .wyszukiwarka { margin-top: 28px; padding: 24px; background: #ffffff; border-radius: 24px; box-shadow: 0 24px 60px rgba(11, 42, 74, .28); color: #0b2a4a; text-align: left; }
+    /* Biała karta na zdjęciu hero */
+    .wyszukiwarka-zakladki { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .wyszukiwarka-zakladka { padding: 10px 18px; border: 1.5px solid #cfe8ec; border-radius: 999px; background: #e6f6f8; color: #0b2a4a; font: inherit; font-weight: 700; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .wyszukiwarka-zakladka:hover { border-color: #00a3b4; color: #00798a; }
+    .wyszukiwarka-zakladka.is-active { background: #00a3b4; border-color: #00a3b4; color: #ffffff; box-shadow: 0 8px 18px rgba(0, 163, 180, .35); }
+    .wyszukiwarka-zakladka:focus-visible { outline: 3px solid rgba(0, 163, 180, .45); outline-offset: 2px; }
+    .wyszukiwarka-siatka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .wyszukiwarka-pole { display: flex; flex-direction: column; gap: 7px; min-width: 0; position: relative; }
+    .wyszukiwarka-pole > label, .wyszukiwarka-etykieta { font-size: .82rem; font-weight: 800; letter-spacing: .02em; color: #0b2a4a; }
+    .wyszukiwarka-pole select, .wyszukiwarka-podrozni-przycisk, .wyszukiwarka-panel select { width: 100%; min-height: 50px; padding: 13px 14px; border: 1.5px solid #d7e6ea; border-radius: 12px; background: #f7fbfc; color: #0b2a4a; font: inherit; font-size: 1rem; }
+    .wyszukiwarka-pole select:focus, .wyszukiwarka-podrozni-przycisk:focus-visible, .wyszukiwarka-panel select:focus { outline: 3px solid rgba(0, 163, 180, .25); border-color: #00a3b4; }
+    .wyszukiwarka-podrozni-przycisk { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; }
+    .wyszukiwarka-podrozni-strzalka { color: #00a3b4; font-weight: 800; }
+    .wyszukiwarka-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: min(320px, 90vw); display: grid; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #d7e6ea; border-radius: 16px; box-shadow: 0 20px 44px rgba(11, 42, 74, .22); }
+    .wyszukiwarka-panel[hidden] { display: none; }
+    .wyszukiwarka-panel-pole { display: grid; gap: 6px; }
+    .wyszukiwarka-panel-pole label { font-size: .85rem; font-weight: 700; color: #0b2a4a; }
+    .wyszukiwarka-wiek { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wyszukiwarka-wiek:empty { display: none; }
+    .wyszukiwarka-przycisk { margin-top: 18px; width: 100%; padding: 16px 20px; border: 0; border-radius: 14px; background: #ff6f61; color: #ffffff; font: inherit; font-size: 1.12rem; font-weight: 800; cursor: pointer; box-shadow: 0 12px 24px rgba(255, 111, 97, .35); transition: background .15s ease, transform .15s ease; }
+    .wyszukiwarka-przycisk:hover { background: #f25545; transform: translateY(-1px); }
+    .wyszukiwarka-przycisk:focus-visible { outline: 3px solid rgba(255, 111, 97, .5); outline-offset: 2px; }
+    .wyszukiwarka-podpowiedz { margin: 12px 0 0; text-align: center; color: #5b7488; font-size: .9rem; }
+    @media (max-width: 900px) { .wyszukiwarka-siatka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .wyszukiwarka { padding: 18px; border-radius: 20px; }
+      .wyszukiwarka-przycisk { padding: 15px 16px; }
+      .wyszukiwarka-siatka { grid-template-columns: 1fr; }
+      .wyszukiwarka-zakladka { flex: 1 1 42%; padding: 10px 8px; text-align: center; }
+      .wyszukiwarka-panel { width: 100%; }
+    }
+  </style>
   <script src="privacy-settings.js" defer></script>
-  <script src="merlinx.js?v=1" defer></script>
+  <!-- Skrypt wyszukiwarki znajduje się na końcu strony -->
   <script data-goatcounter="https://trafionewakacje.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -64,84 +99,128 @@
         <h1 style="font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px;text-shadow:0 2px 14px rgba(0,0,0,.45)">Twój urlop zaczyna się tutaj!</h1>
         <p style="max-width:760px;margin:0 auto;color:#fdf6e9;font-size:1.12rem;text-shadow:0 1px 10px rgba(0,0,0,.5)">Małe grupy, sprawdzone oferty i osobista pomoc w wyborze wakacji — samolotem, autokarem albo z dojazdem własnym.</p>
 
-        <!-- ============================================================
-             INTEGRACJA MerlinX Vacations IBE (VIBE) — TODO
-             Tu wstawić iframe/link VCMS agentXXXX.vcms.eu po otrzymaniu
-             affiliate ID od Festimo. Nie wymyślać adresu VCMS ani affiliate ID.
-             Po podpięciu: wpisać adres w merlinx.js jako MERLINX_VCMS_URL
-             (formularz przekieruje z parametrami VIBE) albo zastąpić ten
-             kontener iframe'em wygenerowanym w panelu VCMS.
-             ============================================================ -->
-        <div data-merlinx="vibe-search" id="wyszukiwarka">
-          <form class="merlinx-search" id="merlinx-search-form" aria-label="Wyszukiwarka ofert wakacyjnych">
-            <input type="hidden" id="merlinx-transport" name="transport" value="rtrip">
-            <input type="hidden" id="merlinx-category" name="category" value="">
-            <div class="merlinx-tabs" role="tablist" aria-label="Rodzaj transportu">
-              <button type="button" class="merlinx-tab active" role="tab" aria-selected="true" data-transport="rtrip">✈ Samolotem</button>
-              <button type="button" class="merlinx-tab" role="tab" aria-selected="false" data-transport="own">🚗 Dojazd własny</button>
-              <button type="button" class="merlinx-tab" role="tab" aria-selected="false" data-transport="coach">🚌 Autokarem</button>
-              <button type="button" class="merlinx-tab" role="tab" aria-selected="false" data-transport="sightseeing">🧭 Zwiedzanie i wypoczynek</button>
+        <div class="wyszukiwarka" id="wyszukiwarka">
+        <div class="wyszukiwarka-zakladki" role="group" aria-label="Kategoria wyjazdu">
+          <button type="button" class="wyszukiwarka-zakladka is-active" data-kategoria="Wszystkie" aria-pressed="true">Wszystkie</button>
+          <button type="button" class="wyszukiwarka-zakladka" data-kategoria="City break" aria-pressed="false">City break</button>
+          <button type="button" class="wyszukiwarka-zakladka" data-kategoria="Last minute" aria-pressed="false">Last minute</button>
+          <button type="button" class="wyszukiwarka-zakladka" data-kategoria="All Inclusive" aria-pressed="false">All Inclusive</button>
+        </div>
+        <form class="wyszukiwarka-form" id="wyszukiwarka-form" action="#zapytanie" method="get">
+          <input type="hidden" id="wyszukiwarka-kategoria" name="kategoria" value="Wszystkie">
+          <div class="wyszukiwarka-siatka">
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-wylot">Wylot / wyjazd z</label>
+              <select id="wyszukiwarka-wylot" name="wylot">
+                <option selected>Cała Polska</option>
+                <option>Warszawa Chopina</option>
+                <option>Warszawa Modlin</option>
+                <option>Kraków</option>
+                <option>Gdańsk</option>
+                <option>Poznań</option>
+                <option>Wrocław</option>
+                <option>Katowice</option>
+                <option>Łódź</option>
+                <option>Rzeszów</option>
+                <option>Szczecin</option>
+                <option>Bydgoszcz</option>
+                <option>Lublin</option>
+                <option>Zielona Góra</option>
+                <option>Radom</option>
+                <option>Olsztyn-Mazury</option>
+              </select>
             </div>
-            <div class="merlinx-grid">
-              <label class="merlinx-field">Cel podróży
-                <select id="merlinx-des" name="des[]">
-                  <option value="">Dowolny kierunek</option>
-                  <option value="Turcja">Turcja</option><option value="Egipt">Egipt</option>
-                  <option value="Grecja">Grecja</option><option value="Hiszpania">Hiszpania</option>
-                  <option value="Bułgaria">Bułgaria</option><option value="Chorwacja">Chorwacja</option>
-                  <option value="Cypr">Cypr</option><option value="Włochy">Włochy</option>
-                  <option value="Zanzibar">Zanzibar</option><option value="Tunezja">Tunezja</option>
-                  <option value="Malta">Malta</option><option value="Portugalia">Portugalia</option>
-                  <option value="Tajlandia">Tajlandia</option><option value="Meksyk">Meksyk</option>
-                  <option value="Dominikana">Dominikana</option><option value="Emiraty Arabskie">Emiraty Arabskie</option>
-                </select>
-              </label>
-              <label class="merlinx-field" id="merlinx-airport-field">Lotnisko wylotu
-                <select id="merlinx-gxc" name="gxc[]">
-                  <option value="">Dowolne lotnisko</option>
-                  <option value="WAW">Warszawa</option><option value="WMI">Warszawa-Modlin</option>
-                  <option value="KRK">Kraków</option><option value="KTW">Katowice</option>
-                  <option value="GDN">Gdańsk</option><option value="POZ">Poznań</option>
-                  <option value="WRO">Wrocław</option><option value="RZE">Rzeszów</option>
-                  <option value="LUZ">Lublin</option><option value="BZG">Bydgoszcz</option>
-                  <option value="LCJ">Łódź</option><option value="SZZ">Szczecin</option>
-                  <option value="IEG">Zielona Góra</option><option value="RDO">Radom</option>
-                  <option value="SZY">Olsztyn-Mazury</option>
-                </select>
-              </label>
-              <label class="merlinx-field">Termin od<input type="date" id="merlinx-depd" name="depd"></label>
-              <label class="merlinx-field">Termin do<input type="date" id="merlinx-retd" name="retd"></label>
-              <label class="merlinx-field">Dorośli
-                <select id="merlinx-ad" name="ad"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
-              </label>
-              <label class="merlinx-field">Dzieci
-                <select id="merlinx-ch" name="ch"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
-              </label>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-kierunek">Kierunek</label>
+              <select id="wyszukiwarka-kierunek" name="kierunek">
+                <option selected>Dowolny kierunek</option>
+                <option>Turcja</option>
+                <option>Egipt</option>
+                <option>Grecja</option>
+                <option>Hiszpania</option>
+                <option>Bułgaria</option>
+                <option>Chorwacja</option>
+                <option>Cypr</option>
+                <option>Włochy</option>
+                <option>Zanzibar</option>
+              </select>
             </div>
-            <div id="merlinx-more" hidden style="margin-top:14px">
-              <div class="merlinx-grid">
-                <label class="merlinx-field">Typ podróży
-                  <select id="merlinx-obt" name="obt"><option value="">Dowolny</option><option value="wypoczynek">Wypoczynek</option><option value="zwiedzanie">Zwiedzanie</option><option value="zwiedzanie-i-wypoczynek">Zwiedzanie i wypoczynek</option></select>
-                </label>
-                <label class="merlinx-field">Wyżywienie
-                  <select id="merlinx-mt" name="mt"><option value="">Dowolne</option><option value="all-inclusive">All Inclusive</option><option value="full-board">Pełne wyżywienie</option><option value="half-board">Śniadania i obiadokolacje</option><option value="breakfast">Śniadania</option><option value="room-only">Bez wyżywienia</option></select>
-                </label>
-                <label class="merlinx-field">Liczba nocy
-                  <select id="merlinx-du" name="du"><option value="">Dowolna</option><option value="3-5">3–5 nocy</option><option value="6-8">6–8 nocy</option><option value="9-12">9–12 nocy</option><option value="13+">13 i więcej</option></select>
-                </label>
-                <label class="merlinx-field">Standard hotelu
-                  <select id="merlinx-attr" name="attr[]"><option value="">Dowolny</option><option value="3">min. 3★</option><option value="4">min. 4★</option><option value="5">min. 5★</option></select>
-                </label>
-                <label class="merlinx-field">Nazwa hotelu (opcjonalnie)<input type="text" id="merlinx-dn" name="dn" placeholder="np. nazwa hotelu"></label>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-termin">Termin i noce</label>
+              <select id="wyszukiwarka-termin" name="termin">
+                <option selected>Dowolny termin</option>
+                <option>Grudzień 2026 – 7 nocy</option>
+                <option>Styczeń 2027 – 7 nocy</option>
+                <option>Luty 2027 – 7 nocy</option>
+                <option>Marzec 2027 – 7 nocy</option>
+                <option>Kwiecień 2027 – 7 nocy</option>
+                <option>Maj 2027 – 7 nocy</option>
+                <option>Czerwiec 2027 – 7 nocy</option>
+                <option>Lipiec 2027 – 7 nocy</option>
+                <option>Sierpień 2027 – 7 nocy</option>
+                <option>Wrzesień 2027 – 7 nocy</option>
+                <option>Październik 2027 – 7 nocy</option>
+                <option>Dowolny miesiąc – 3–5 nocy</option>
+                <option>Dowolny miesiąc – 10–14 nocy</option>
+                <option>Dowolny miesiąc – powyżej 14 nocy</option>
+              </select>
+            </div>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-budzet">Budżet za osobę</label>
+              <select id="wyszukiwarka-budzet" name="budzet">
+                <option selected>Bez limitu</option>
+                <option>do 2000 zł</option>
+                <option>do 3000 zł</option>
+                <option>do 5000 zł</option>
+                <option>powyżej 5000 zł</option>
+              </select>
+            </div>
+            <div class="wyszukiwarka-pole wyszukiwarka-podrozni">
+              <span class="wyszukiwarka-etykieta" id="wyszukiwarka-podrozni-etykieta">Podróżni</span>
+              <button type="button" class="wyszukiwarka-podrozni-przycisk" id="wyszukiwarka-podrozni-przycisk" aria-haspopup="true" aria-expanded="false" aria-controls="wyszukiwarka-podrozni-panel" aria-labelledby="wyszukiwarka-podrozni-etykieta wyszukiwarka-podrozni-podsumowanie">
+                <span id="wyszukiwarka-podrozni-podsumowanie">2 dorosłych, 0 dzieci</span>
+                <span class="wyszukiwarka-podrozni-strzalka" aria-hidden="true">▾</span>
+              </button>
+              <div class="wyszukiwarka-panel" id="wyszukiwarka-podrozni-panel" hidden>
+                <div class="wyszukiwarka-panel-pole">
+                  <label for="wyszukiwarka-dorosli">Dorośli</label>
+                  <select id="wyszukiwarka-dorosli" name="dorosli">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                </div>
+                <div class="wyszukiwarka-panel-pole">
+                  <label for="wyszukiwarka-dzieci">Dzieci</label>
+                  <select id="wyszukiwarka-dzieci" name="dzieci">
+                    <option value="0" selected>0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div class="wyszukiwarka-wiek" id="wyszukiwarka-wiek"></div>
               </div>
             </div>
-            <div class="merlinx-actions">
-              <button type="submit" class="merlinx-submit">Szukaj ofert</button>
-              <button type="button" class="merlinx-more-btn" id="merlinx-more-btn" aria-expanded="false">Więcej opcji</button>
+            <div class="wyszukiwarka-pole">
+              <label for="wyszukiwarka-wyzywienie">Wyżywienie</label>
+              <select id="wyszukiwarka-wyzywienie" name="wyzywienie">
+                <option selected>Dowolne</option>
+                <option>All inclusive</option>
+                <option>Śniadania</option>
+                <option>Śniadania i obiadokolacje</option>
+                <option>Bez wyżywienia</option>
+              </select>
             </div>
-            <div class="merlinx-message" id="merlinx-message" hidden role="status"></div>
-          </form>
-        </div>
+          </div>
+          <button type="submit" class="wyszukiwarka-przycisk">Pokaż oferty</button>
+          <p class="wyszukiwarka-podpowiedz">Po kliknięciu uzupełnimy formularz „Zapytaj o wyjazd” wybranymi kryteriami.</p>
+        </form>
+      </div>
       </div>
     </section>
 
@@ -149,28 +228,28 @@
       <h2 style="font-size:2rem;margin-bottom:8px">Wybierz rodzaj wyjazdu</h2>
       <p style="color:#526a72;margin-bottom:22px">Kliknij kategorię, aby zobaczyć opis i przykładowe oferty, albo ustaw kryteria wyszukiwarki linkami pod kaflami.</p>
       <div class="cat-grid" style="padding:0">
-        <a class="cat-card" id="last-minute" href="last-minute.html" data-merlinx-criteria='{"category":"last-minute","label":"Last Minute"}'><img class="card-img" src="https://images.pexels.com/photos/1911388/pexels-photo-1911388.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Skrzydło samolotu o zachodzie słońca" loading="lazy"><h3>⏰ Last Minute</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 2259 zł/os.</p><p>Oferty z bliskim terminem wyjazdu, często w atrakcyjnych cenach. Dobra opcja, gdy urlop możesz zaplanować spontanicznie i szybko spakować walizkę.</p><span class="cta">Zobacz kategorię →</span></a>
-        <a class="cat-card" id="first-minute" href="first-minute.html" data-merlinx-criteria='{"category":"first-minute","label":"First Minute"}'><img class="card-img" src="https://images.pexels.com/photos/7235900/pexels-photo-7235900.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Paszport i kompas na mapie podczas planowania podróży" loading="lazy"><h3>🗓 First Minute</h3><p>Wakacje kupowane z wyprzedzeniem dają najszerszy wybór hoteli, terminów i lotnisk wylotu. To także spokojne planowanie budżetu i pewność miejsca w popularnych resortach.</p><span class="cta">Zobacz kategorię →</span></a>
-        <a class="cat-card" id="all-inclusive" href="all-inclusive.html" data-merlinx-criteria='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'><img class="card-img" src="https://images.pexels.com/photos/16849865/pexels-photo-16849865.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Basen hotelowy otoczony palmami w tropikalnym resorcie" loading="lazy"><h3>🍹 All Inclusive</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 337 zł/os.</p><p>Formuła, w której posiłki i napoje masz już w cenie pobytu. Świetnie sprawdza się na rodzinny wypoczynek bez codziennego liczenia wydatków na miejscu.</p><span class="cta">Zobacz kategorię →</span></a>
-        <a class="cat-card" id="egzotyka" href="egzotyka.html" data-merlinx-criteria='{"category":"egzotyka","label":"Egzotyka"}'><img class="card-img" src="https://images.pexels.com/photos/31875072/pexels-photo-31875072.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmą nad turkusowym oceanem na Malediwach" loading="lazy"><h3>🌴 Egzotyka</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 2611 zł/os.</p><p>Dalekie podróże w ciepłe strony świata: Zanzibar, Tajlandia, Emiraty czy Karaiby. Egzotyczne plaże i słońce także wtedy, gdy w Europie jest zima.</p><span class="cta">Zobacz kategorię →</span></a>
+        <a class="cat-card" id="last-minute" href="last-minute.html" data-kryteria-zapytania='{"category":"last-minute","label":"Last Minute"}'><img class="card-img" src="https://images.pexels.com/photos/1911388/pexels-photo-1911388.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Skrzydło samolotu o zachodzie słońca" loading="lazy"><h3>⏰ Last Minute</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 2259 zł/os.</p><p>Oferty z bliskim terminem wyjazdu, często w atrakcyjnych cenach. Dobra opcja, gdy urlop możesz zaplanować spontanicznie i szybko spakować walizkę.</p><span class="cta">Zobacz kategorię →</span></a>
+        <a class="cat-card" id="first-minute" href="first-minute.html" data-kryteria-zapytania='{"category":"first-minute","label":"First Minute"}'><img class="card-img" src="https://images.pexels.com/photos/7235900/pexels-photo-7235900.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Paszport i kompas na mapie podczas planowania podróży" loading="lazy"><h3>🗓 First Minute</h3><p>Wakacje kupowane z wyprzedzeniem dają najszerszy wybór hoteli, terminów i lotnisk wylotu. To także spokojne planowanie budżetu i pewność miejsca w popularnych resortach.</p><span class="cta">Zobacz kategorię →</span></a>
+        <a class="cat-card" id="all-inclusive" href="all-inclusive.html" data-kryteria-zapytania='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'><img class="card-img" src="https://images.pexels.com/photos/16849865/pexels-photo-16849865.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Basen hotelowy otoczony palmami w tropikalnym resorcie" loading="lazy"><h3>🍹 All Inclusive</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 337 zł/os.</p><p>Formuła, w której posiłki i napoje masz już w cenie pobytu. Świetnie sprawdza się na rodzinny wypoczynek bez codziennego liczenia wydatków na miejscu.</p><span class="cta">Zobacz kategorię →</span></a>
+        <a class="cat-card" id="egzotyka" href="egzotyka.html" data-kryteria-zapytania='{"category":"egzotyka","label":"Egzotyka"}'><img class="card-img" src="https://images.pexels.com/photos/31875072/pexels-photo-31875072.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmą nad turkusowym oceanem na Malediwach" loading="lazy"><h3>🌴 Egzotyka</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 2611 zł/os.</p><p>Dalekie podróże w ciepłe strony świata: Zanzibar, Tajlandia, Emiraty czy Karaiby. Egzotyczne plaże i słońce także wtedy, gdy w Europie jest zima.</p><span class="cta">Zobacz kategorię →</span></a>
       </div>
     </section>
 
-    <p class="wrap">Szukaj w wyszukiwarce: <a href="#wyszukiwarka" data-merlinx-criteria='{"category":"last-minute","label":"Last Minute"}'>Last Minute</a> · <a href="#wyszukiwarka" data-merlinx-criteria='{"category":"first-minute","label":"First Minute"}'>First Minute</a> · <a href="#wyszukiwarka" data-merlinx-criteria='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'>All Inclusive</a> · <a href="#wyszukiwarka" data-merlinx-criteria='{"category":"egzotyka","label":"Egzotyka"}'>Egzotyka</a></p> <p class="wrap" style="color:#526a72;font-size:.92rem;padding-bottom:8px">Ceny przykładowe z dnia 18.12.2026 — mogą ulec zmianie. Aktualną ofertę potwierdzę po kontakcie: tel./WhatsApp <a href="tel:+48790030389">+48 790 030 389</a>.</p><section class="wrap" id="kierunki" style="padding:44px 0 8px">
+    <p class="wrap">Szukaj w wyszukiwarce: <a href="#wyszukiwarka" data-kryteria-zapytania='{"category":"last-minute","label":"Last Minute"}'>Last Minute</a> · <a href="#wyszukiwarka" data-kryteria-zapytania='{"category":"first-minute","label":"First Minute"}'>First Minute</a> · <a href="#wyszukiwarka" data-kryteria-zapytania='{"category":"all-inclusive","mt":"all-inclusive","label":"All Inclusive"}'>All Inclusive</a> · <a href="#wyszukiwarka" data-kryteria-zapytania='{"category":"egzotyka","label":"Egzotyka"}'>Egzotyka</a></p> <p class="wrap" style="color:#526a72;font-size:.92rem;padding-bottom:8px">Ceny przykładowe z dnia 18.12.2026 — mogą ulec zmianie. Aktualną ofertę potwierdzę po kontakcie: tel./WhatsApp <a href="tel:+48790030389">+48 790 030 389</a>.</p><section class="wrap" id="kierunki" style="padding:44px 0 8px">
       <h2 style="font-size:2rem;margin-bottom:8px">Popularne kierunki</h2>
       <p style="color:#526a72;margin-bottom:22px">Kliknij kraj, aby zobaczyć opis, przykładowe ceny i oferty.</p>
       <div class="dest-grid" style="padding:0">
-        <a class="dest-card" href="turcja.html" data-merlinx-criteria='{"des":"Turcja","label":"Turcja"}'><img class="card-img" src="https://images.pexels.com/photos/13059585/pexels-photo-13059585.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Plaża z parasolami nad turkusowym morzem w Antalyi w Turcji" loading="lazy"><h3>Turcja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 949 zł/os.</p><p>Słoneczne wybrzeża Morza Śródziemnego i Egejskiego: Antalya, Alanya, Side czy Bodrum. Duże resorty all inclusive, piaszczyste plaże i wiza niewymagana przy wyjeździe turystycznym.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="egipt.html" data-merlinx-criteria='{"des":"Egipt","label":"Egipt"}'><img class="card-img" src="https://images.pexels.com/photos/22643802/pexels-photo-22643802.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Hotel z basenami nad morzem w Hurghadzie w Egipcie z lotu ptaka" loading="lazy"><h3>Egipt</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 337 zł/os.</p><p>Ciepłe Morze Czerwone przez cały rok, m.in. Hurghada, Marsa Alam i Sharm el Sheikh. Raj dla miłośników snorkelingu i nurkowania przy kolorowych rafach koralowych.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="grecja.html" data-merlinx-criteria='{"des":"Grecja","label":"Grecja"}'><img class="card-img" src="https://images.pexels.com/photos/28000940/pexels-photo-28000940.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Białe domy z niebieskimi kopułami na Santorini w Grecji" loading="lazy"><h3>Grecja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 674 zł/os.</p><p>Kreta, Rodos, Korfu, Zakynthos i grecki kontynent z Atenami. Turkusowe zatoki, antyczne zabytki i tawerny z lokalną kuchnią.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="hiszpania.html" data-merlinx-criteria='{"des":"Hiszpania","label":"Hiszpania"}'><img class="card-img" src="https://images.pexels.com/photos/20121622/pexels-photo-20121622.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Zatoka z turkusową wodą na Majorce w Hiszpanii" loading="lazy"><h3>Hiszpania</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 522 zł/os.</p><p>Majorka, Teneryfa, Gran Canaria i wybrzeża Costa del Sol oraz Costa Blanca. Długie plaże, słoneczna pogoda i świetna baza na zwiedzanie miast.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="bulgaria.html" data-merlinx-criteria='{"des":"Bułgaria","label":"Bułgaria"}'><img class="card-img" src="https://images.pexels.com/photos/12499969/pexels-photo-12499969.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Nadmorskie miasteczko Sozopol w Bułgarii z lotu ptaka" loading="lazy"><h3>Bułgaria</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 949 zł/os.</p><p>Słoneczny Brzeg, Złote Piaski i urokliwy Sozopol nad Morzem Czarnym. Bliski kierunek w dobrej cenie, a zimą także narty w Bansku.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="chorwacja.html" data-merlinx-criteria='{"des":"Chorwacja","label":"Chorwacja"}'><img class="card-img" src="https://images.pexels.com/photos/15553017/pexels-photo-15553017.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Stare Miasto Dubrownika w Chorwacji nad Adriatykiem" loading="lazy"><h3>Chorwacja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 899 zł/os.</p><p>Krystaliczny Adriatyk, Dalmacja z Dubrownikiem i Splitem oraz zielona Istria. Kamienne miasteczka, zatoki i wyspy — samolotem albo własnym autem.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="cypr.html" data-merlinx-criteria='{"des":"Cypr","label":"Cypr"}'><img class="card-img" src="https://images.pexels.com/photos/4169113/pexels-photo-4169113.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Piaszczysta plaża z leżakami na Cyprze" loading="lazy"><h3>Cypr</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 766 zł/os.</p><p>Jedna z najbardziej słonecznych wysp Morza Śródziemnego, z plażami w Ayia Napie, Larnace i Pafos. Dobra pogoda także poza głównym sezonem letnim.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="wlochy.html" data-merlinx-criteria='{"des":"Włochy","label":"Włochy"}'><img class="card-img" src="https://images.pexels.com/photos/19990863/pexels-photo-19990863.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Kolorowe domy Positano we Włoszech nad morzem" loading="lazy"><h3>Włochy</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 437 zł/os.</p><p>Sycylia, Sardynia i Kalabria na plażowy wypoczynek, a Rzym, Wenecja czy Neapol na city break. Kuchnia, zabytki i śródziemnomorski klimat w jednym wyjeździe.</p><span class="cta">Zobacz oferty →</span></a>
-        <a class="dest-card" href="zanzibar.html" data-merlinx-criteria='{"des":"Zanzibar","label":"Zanzibar"}'><img class="card-img" src="https://images.pexels.com/photos/23325941/pexels-photo-23325941.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmami i domkami na Zanzibarze" loading="lazy"><h3>Zanzibar</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 3899 zł/os.</p><p>Białe plaże Oceanu Indyjskiego w Nungwi, Kiwengwie i Jambiani oraz przyprawowy klimat wyspy. Idealny kierunek na zimowy urlop w tropikach.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="turcja.html" data-kryteria-zapytania='{"des":"Turcja","label":"Turcja"}'><img class="card-img" src="https://images.pexels.com/photos/13059585/pexels-photo-13059585.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Plaża z parasolami nad turkusowym morzem w Antalyi w Turcji" loading="lazy"><h3>Turcja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 949 zł/os.</p><p>Słoneczne wybrzeża Morza Śródziemnego i Egejskiego: Antalya, Alanya, Side czy Bodrum. Duże resorty all inclusive, piaszczyste plaże i wiza niewymagana przy wyjeździe turystycznym.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="egipt.html" data-kryteria-zapytania='{"des":"Egipt","label":"Egipt"}'><img class="card-img" src="https://images.pexels.com/photos/22643802/pexels-photo-22643802.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Hotel z basenami nad morzem w Hurghadzie w Egipcie z lotu ptaka" loading="lazy"><h3>Egipt</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 337 zł/os.</p><p>Ciepłe Morze Czerwone przez cały rok, m.in. Hurghada, Marsa Alam i Sharm el Sheikh. Raj dla miłośników snorkelingu i nurkowania przy kolorowych rafach koralowych.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="grecja.html" data-kryteria-zapytania='{"des":"Grecja","label":"Grecja"}'><img class="card-img" src="https://images.pexels.com/photos/28000940/pexels-photo-28000940.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Białe domy z niebieskimi kopułami na Santorini w Grecji" loading="lazy"><h3>Grecja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 674 zł/os.</p><p>Kreta, Rodos, Korfu, Zakynthos i grecki kontynent z Atenami. Turkusowe zatoki, antyczne zabytki i tawerny z lokalną kuchnią.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="hiszpania.html" data-kryteria-zapytania='{"des":"Hiszpania","label":"Hiszpania"}'><img class="card-img" src="https://images.pexels.com/photos/20121622/pexels-photo-20121622.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Zatoka z turkusową wodą na Majorce w Hiszpanii" loading="lazy"><h3>Hiszpania</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 522 zł/os.</p><p>Majorka, Teneryfa, Gran Canaria i wybrzeża Costa del Sol oraz Costa Blanca. Długie plaże, słoneczna pogoda i świetna baza na zwiedzanie miast.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="bulgaria.html" data-kryteria-zapytania='{"des":"Bułgaria","label":"Bułgaria"}'><img class="card-img" src="https://images.pexels.com/photos/12499969/pexels-photo-12499969.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Nadmorskie miasteczko Sozopol w Bułgarii z lotu ptaka" loading="lazy"><h3>Bułgaria</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 949 zł/os.</p><p>Słoneczny Brzeg, Złote Piaski i urokliwy Sozopol nad Morzem Czarnym. Bliski kierunek w dobrej cenie, a zimą także narty w Bansku.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="chorwacja.html" data-kryteria-zapytania='{"des":"Chorwacja","label":"Chorwacja"}'><img class="card-img" src="https://images.pexels.com/photos/15553017/pexels-photo-15553017.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Stare Miasto Dubrownika w Chorwacji nad Adriatykiem" loading="lazy"><h3>Chorwacja</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 899 zł/os.</p><p>Krystaliczny Adriatyk, Dalmacja z Dubrownikiem i Splitem oraz zielona Istria. Kamienne miasteczka, zatoki i wyspy — samolotem albo własnym autem.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="cypr.html" data-kryteria-zapytania='{"des":"Cypr","label":"Cypr"}'><img class="card-img" src="https://images.pexels.com/photos/4169113/pexels-photo-4169113.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Piaszczysta plaża z leżakami na Cyprze" loading="lazy"><h3>Cypr</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 766 zł/os.</p><p>Jedna z najbardziej słonecznych wysp Morza Śródziemnego, z plażami w Ayia Napie, Larnace i Pafos. Dobra pogoda także poza głównym sezonem letnim.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="wlochy.html" data-kryteria-zapytania='{"des":"Włochy","label":"Włochy"}'><img class="card-img" src="https://images.pexels.com/photos/19990863/pexels-photo-19990863.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Kolorowe domy Positano we Włoszech nad morzem" loading="lazy"><h3>Włochy</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 437 zł/os.</p><p>Sycylia, Sardynia i Kalabria na plażowy wypoczynek, a Rzym, Wenecja czy Neapol na city break. Kuchnia, zabytki i śródziemnomorski klimat w jednym wyjeździe.</p><span class="cta">Zobacz oferty →</span></a>
+        <a class="dest-card" href="zanzibar.html" data-kryteria-zapytania='{"des":"Zanzibar","label":"Zanzibar"}'><img class="card-img" src="https://images.pexels.com/photos/23325941/pexels-photo-23325941.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Biała plaża z palmami i domkami na Zanzibarze" loading="lazy"><h3>Zanzibar</h3><p style="color:#b53d1f;font-weight:700;margin-top:6px">przykładowe ceny od 3899 zł/os.</p><p>Białe plaże Oceanu Indyjskiego w Nungwi, Kiwengwie i Jambiani oraz przyprawowy klimat wyspy. Idealny kierunek na zimowy urlop w tropikach.</p><span class="cta">Zobacz oferty →</span></a>
       </div>
-      <!-- Przykładowe ceny sprawdzone 18.12.2026 na festimotravel.pl (strona główna i wyszukiwarka); nie podawać źródła na stronie. --><p style="color:#526a72;font-size:.92rem;margin-top:18px">Ceny przykładowe z dnia 18.12.2026 — mogą ulec zmianie. Aktualną ofertę potwierdzę po kontakcie: tel./WhatsApp <a href="tel:+48790030389">+48 790 030 389</a>.</p><p class="inspiration-note">Opisy kierunków mają charakter inspiracyjny. Aktualne oferty, terminy i ceny potwierdzi wyszukiwarka po jej uruchomieniu albo Wojciech osobiście — tel. <a href="tel:+48790030389">+48 790 030 389</a>.</p>
+      <!-- Ceny przykładowe --><p style="color:#526a72;font-size:.92rem;margin-top:18px">Ceny przykładowe z dnia 18.12.2026 — mogą ulec zmianie. Aktualną ofertę potwierdzę po kontakcie: tel./WhatsApp <a href="tel:+48790030389">+48 790 030 389</a>.</p><p class="inspiration-note">Opisy kierunków mają charakter inspiracyjny. Aktualne oferty, terminy i ceny potwierdzi wyszukiwarka po jej uruchomieniu albo Wojciech osobiście — tel. <a href="tel:+48790030389">+48 790 030 389</a>.</p>
     </section>
 
     <section class="wrap" style="padding:44px 0">
@@ -204,5 +283,185 @@
   </footer>
 
   <a href="https://wa.me/48790030389" target="_blank" rel="noopener" aria-label="Napisz na WhatsApp" style="position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:50">WhatsApp</a>
+<script>
+    // Wyszukiwarka na stronie głównej: kryteria trafiają do formularza „Zapytaj o wyjazd”.
+    (function () {
+      'use strict';
+      var NL = String.fromCharCode(10);
+      function pole(id) { return document.getElementById(id); }
+      function wartosc(id) { var el = pole(id); return el ? el.value : ''; }
+      function ustawWartosc(id, wartoscPola) {
+        var el = pole(id);
+        if (!el) return;
+        el.value = wartoscPola;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      function wiekDzieci() {
+        var wynik = [];
+        document.querySelectorAll('.wyszukiwarka-wiek-dziecka').forEach(function (select) {
+          if (select.value) wynik.push(select.value);
+        });
+        return wynik;
+      }
+      function podsumowaniePodroznych() {
+        var dorosli = parseInt(wartosc('wyszukiwarka-dorosli'), 10) || 2;
+        var dzieci = parseInt(wartosc('wyszukiwarka-dzieci'), 10) || 0;
+        var tekst = (dorosli === 1 ? '1 dorosły' : dorosli + ' dorosłych') + ', ' + (dzieci === 1 ? '1 dziecko' : dzieci + ' dzieci');
+        var wiek = wiekDzieci();
+        if (dzieci > 0 && wiek.length === dzieci) tekst += ' (wiek dzieci: ' + wiek.join(', ') + ')';
+        else if (dzieci > 0) tekst += ' (wiek dzieci do podania)';
+        return tekst;
+      }
+      function odswiezPodsumowanie() {
+        var el = pole('wyszukiwarka-podrozni-podsumowanie');
+        if (el) el.textContent = podsumowaniePodroznych();
+      }
+      function odswiezWiek() {
+        var kontener = pole('wyszukiwarka-wiek');
+        if (!kontener) return;
+        var poprzednie = [];
+        kontener.querySelectorAll('.wyszukiwarka-wiek-dziecka').forEach(function (select) { poprzednie.push(select.value); });
+        var dzieci = parseInt(wartosc('wyszukiwarka-dzieci'), 10) || 0;
+        kontener.innerHTML = '';
+        for (var i = 0; i < dzieci; i++) {
+          var div = document.createElement('div');
+          div.className = 'wyszukiwarka-panel-pole';
+          var etykieta = document.createElement('label');
+          etykieta.htmlFor = 'wyszukiwarka-wiek-' + (i + 1);
+          etykieta.textContent = 'Wiek dziecka ' + (i + 1);
+          var select = document.createElement('select');
+          select.id = etykieta.htmlFor;
+          select.className = 'wyszukiwarka-wiek-dziecka';
+          var pusta = document.createElement('option');
+          pusta.value = '';
+          pusta.textContent = 'Wybierz wiek';
+          select.appendChild(pusta);
+          for (var wiek = 0; wiek <= 17; wiek++) {
+            var opcja = document.createElement('option');
+            opcja.value = wiek === 1 ? '1 rok' : wiek + ' lat';
+            opcja.textContent = opcja.value;
+            select.appendChild(opcja);
+          }
+          if (poprzednie[i]) select.value = poprzednie[i];
+          select.addEventListener('change', odswiezPodsumowanie);
+          div.appendChild(etykieta);
+          div.appendChild(select);
+          kontener.appendChild(div);
+        }
+        odswiezPodsumowanie();
+      }
+      function wybierzKategorie(kategoria) {
+        document.querySelectorAll('.wyszukiwarka-zakladka').forEach(function (zakladka) {
+          var aktywna = zakladka.getAttribute('data-kategoria') === kategoria;
+          zakladka.classList.toggle('is-active', aktywna);
+          zakladka.setAttribute('aria-pressed', aktywna ? 'true' : 'false');
+        });
+        var ukryte = pole('wyszukiwarka-kategoria');
+        if (ukryte) ukryte.value = kategoria;
+      }
+      function kryteria() {
+        return {
+          kategoria: wartosc('wyszukiwarka-kategoria') || 'Wszystkie',
+          wylot: wartosc('wyszukiwarka-wylot'),
+          kierunek: wartosc('wyszukiwarka-kierunek'),
+          termin: wartosc('wyszukiwarka-termin'),
+          budzet: wartosc('wyszukiwarka-budzet'),
+          podrozni: podsumowaniePodroznych(),
+          wyzywienie: wartosc('wyszukiwarka-wyzywienie')
+        };
+      }
+      function wypelnijZapytanie(k) {
+        var znaneKierunki = ['Turcja', 'Egipt', 'Grecja', 'Hiszpania', 'Bułgaria', 'Chorwacja', 'Cypr', 'Włochy', 'Zanzibar'];
+        var kierunek = 'Inny';
+        if (znaneKierunki.indexOf(k.kierunek) !== -1) kierunek = k.kierunek;
+        else if (k.kategoria === 'Last minute') kierunek = 'Last Minute';
+        else if (k.kategoria === 'All Inclusive') kierunek = 'All Inclusive';
+        ustawWartosc('zap-kierunek', kierunek);
+        ustawWartosc('zap-termin', k.termin);
+        ustawWartosc('zap-dorosli', wartosc('wyszukiwarka-dorosli'));
+        ustawWartosc('zap-dzieci', wartosc('wyszukiwarka-dzieci'));
+        ustawWartosc('zap-lotnisko', k.wylot);
+        var budzety = { 'do 2000 zł': '2000', 'do 3000 zł': '3000', 'do 5000 zł': '5000' };
+        ustawWartosc('zap-budzet', budzety[k.budzet] || '');
+        var wyzywienia = { 'Dowolne': 'Dowolne', 'All inclusive': 'All inclusive', 'Śniadania': 'Śniadanie', 'Śniadania i obiadokolacje': 'Śniadanie i obiadokolacja', 'Bez wyżywienia': 'Bez wyżywienia' };
+        ustawWartosc('zap-wyzywienie', wyzywienia[k.wyzywienie] || 'Dowolne');
+        var naglowek = 'Kryteria z wyszukiwarki:';
+        var blok = [naglowek, 'Kategoria: ' + k.kategoria, 'Wylot / wyjazd z: ' + k.wylot, 'Kierunek: ' + k.kierunek, 'Termin i noce: ' + k.termin, 'Budżet za osobę: ' + k.budzet, 'Podróżni: ' + k.podrozni, 'Wyżywienie: ' + k.wyzywienie].join(NL);
+        var uwagi = pole('zap-uwagi');
+        if (uwagi) {
+          var obecna = uwagi.value.trim();
+          if (obecna.indexOf(naglowek) === 0) {
+            var czesci = obecna.split(NL + NL);
+            czesci.shift();
+            obecna = czesci.join(NL + NL).trim();
+          }
+          uwagi.value = obecna ? blok + NL + NL + obecna : blok;
+          uwagi.dispatchEvent(new Event('input', { bubbles: true }));
+          uwagi.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      function przejdzDoZapytania() {
+        wypelnijZapytanie(kryteria());
+        var sekcja = pole('zapytanie');
+        if (!sekcja) return;
+        sekcja.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#zapytanie');
+        window.setTimeout(function () {
+          var imie = pole('zap-imie');
+          if (imie && !imie.value && window.innerWidth > 768) imie.focus({ preventScroll: true });
+        }, 700);
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.wyszukiwarka-zakladka').forEach(function (zakladka) {
+          zakladka.addEventListener('click', function () { wybierzKategorie(zakladka.getAttribute('data-kategoria')); });
+        });
+        var przycisk = pole('wyszukiwarka-podrozni-przycisk');
+        var panel = pole('wyszukiwarka-podrozni-panel');
+        function zamknijPanel() {
+          if (panel) panel.hidden = true;
+          if (przycisk) przycisk.setAttribute('aria-expanded', 'false');
+        }
+        if (przycisk && panel) {
+          przycisk.addEventListener('click', function () {
+            var otworz = panel.hidden;
+            panel.hidden = !otworz;
+            przycisk.setAttribute('aria-expanded', otworz ? 'true' : 'false');
+          });
+          document.addEventListener('click', function (zdarzenie) {
+            if (!panel.hidden && !zdarzenie.target.closest('.wyszukiwarka-podrozni')) zamknijPanel();
+          });
+          document.addEventListener('keydown', function (zdarzenie) {
+            if (zdarzenie.key === 'Escape' && !panel.hidden) { zamknijPanel(); przycisk.focus(); }
+          });
+        }
+        var dorosli = pole('wyszukiwarka-dorosli');
+        var dzieci = pole('wyszukiwarka-dzieci');
+        if (dorosli) dorosli.addEventListener('change', odswiezPodsumowanie);
+        if (dzieci) dzieci.addEventListener('change', odswiezWiek);
+        odswiezPodsumowanie();
+        var formularz = pole('wyszukiwarka-form');
+        if (formularz) formularz.addEventListener('submit', function (zdarzenie) {
+          zdarzenie.preventDefault();
+          zamknijPanel();
+          przejdzDoZapytania();
+        });
+        document.querySelectorAll('[data-kryteria-zapytania]').forEach(function (link) {
+          link.addEventListener('click', function (zdarzenie) {
+            if (link.getAttribute('href') !== '#wyszukiwarka') return;
+            var dane = {};
+            try { dane = JSON.parse(link.getAttribute('data-kryteria-zapytania')); } catch (blad) { dane = {}; }
+            zdarzenie.preventDefault();
+            if (dane.category === 'last-minute') wybierzKategorie('Last minute');
+            else if (dane.category === 'all-inclusive') { wybierzKategorie('All Inclusive'); ustawWartosc('wyszukiwarka-wyzywienie', 'All inclusive'); }
+            else wybierzKategorie('Wszystkie');
+            var wyszukiwarka = pole('wyszukiwarka');
+            if (wyszukiwarka) wyszukiwarka.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#wyszukiwarka');
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
