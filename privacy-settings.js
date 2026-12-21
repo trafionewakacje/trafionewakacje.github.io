@@ -60,11 +60,11 @@ function stopAnalytics() {
 
 settingsButtons.forEach((button) => button.addEventListener("click", () => {
   settingsTrigger = button;
-  banner.hidden = false;
-  banner.querySelector("button").focus();
+  if (banner) banner.hidden = false;
+  banner?.querySelector("button")?.focus();
 }));
 
-banner.querySelectorAll("[data-privacy-choice]").forEach((button) => button.addEventListener("click", () => {
+banner?.querySelectorAll("[data-privacy-choice]").forEach((button) => button.addEventListener("click", () => {
   const preference = button.dataset.privacyChoice;
   try {
     localStorage.setItem(preferenceKey, preference);
@@ -77,8 +77,8 @@ banner.querySelectorAll("[data-privacy-choice]").forEach((button) => button.addE
   } else {
     stopAnalytics();
   }
-  banner.hidden = true;
-  status.textContent = preference === "granted" ? "Zezwolono na analitykę." : "Analityka jest wyłączona.";
+  if (banner) banner.hidden = true;
+  if (status) status.textContent = preference === "granted" ? "Zezwolono na analitykę." : "Analityka jest wyłączona.";
   settingsTrigger?.focus();
 }));
 
@@ -88,4 +88,4 @@ window.addEventListener("storage", (event) => {
 
 const preference = readAnalyticsPreference();
 if (analyticsId && preference === "granted") startAnalytics();
-else if (analyticsId && preference !== "denied") banner.hidden = false;
+else if (analyticsId && preference !== "denied") if (banner) banner.hidden = false;
