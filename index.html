@@ -482,7 +482,7 @@
         if (!sprawdzDaty()) { zdarzenie.preventDefault(); var od = pole('wyszukiwarka-termin-od'); var doDaty = pole('wyszukiwarka-termin-do'); if (od && !od.checkValidity()) od.reportValidity(); else if (doDaty) doDaty.reportValidity(); return; }
           zdarzenie.preventDefault();
           zamknijPanel();
-          przejdzDoZapytania();
+          pokazWynikiWyszukiwania();
         });
         document.querySelectorAll('[data-kryteria-zapytania]').forEach(function (link) {
           link.addEventListener('click', function (zdarzenie) {
