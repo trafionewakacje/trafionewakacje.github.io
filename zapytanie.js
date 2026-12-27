@@ -1,5 +1,5 @@
 /* Formularz zapytania o wyjazd — standardowy POST FormSubmit
-   na kontakt@trafionewakacje.ugu.pl z przekierowaniem (_next)
+   na w.wos@festimotravel.pl z przekierowaniem (_next)
    na własną stronę podziękowania dziekujemy.html.
    AJAX FormSubmit okazał się wolny i zawodny (30–60+ s, Server Error),
    dlatego wysyłka omija AJAX/CORS. Walidacja działa PRZED wysyłką. */
@@ -125,7 +125,7 @@
     pokazStatus('Wysyłanie zapytania… Może to potrwać kilkanaście sekund — nie zamykaj strony, za chwilę pojawi się potwierdzenie.', true);
     // Jeśli po 30 s nadal jesteśmy na tej stronie, pokaż alternatywę i odblokuj przycisk.
     setTimeout(function () {
-      pokazStatus('Wysyłka trwa dłużej niż zwykle. Jeśli potwierdzenie się nie pojawi, wyślij zapytanie przez WhatsApp lub na adres kontakt@trafionewakacje.ugu.pl.', false);
+      pokazStatus('Wysyłka trwa dłużej niż zwykle. Jeśli potwierdzenie się nie pojawi, wyślij zapytanie przez WhatsApp lub na adres w.wos@festimotravel.pl.', false);
       przywrocPrzycisk();
     }, 30000);
     // Standardowy POST FormSubmit; po przyjęciu zgłoszenia usługa
