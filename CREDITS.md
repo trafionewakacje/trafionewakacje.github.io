@@ -81,3 +81,5 @@ Każda z 39 ofert w oferty.js (tablica ZDJECIA_OFERT, kolejność = kolejność 
 | Movenpick Hotel Jumeirah Lakes Towers, Dubaj | 16849865 | https://www.pexels.com/photo/swimming-pool-and-palm-trees-at-a-tropical-luxurious-resort-16849865/ |
 | Traveller's Beach Hotel & Club, Mombasa | 261154 | https://www.pexels.com/photo/261154/ |
 | IntercityHotel Muscat, Maskat | 261157 | https://www.pexels.com/photo/261157/ |
+
+| Poradnik: egipt-kiedy-jechac.html (hero + og:image + karta na stronie głównej) | Grafika wygenerowana (AI) na potrzeby serwisu | — | Grafika własna serwisu |
